@@ -14,13 +14,12 @@ links:
 layout: layouts/base.njk
 ---
 
-  * [ Français ]( /fr/article/2023/05/)
 
 [ ]( )
 
 Select Page
 
-##  [ February 2024 Mission ](/fr)
+##  [ February 2024 Mission ](/article/2023/05/15/february-2024-mission/)
 
 15 May 2023
 

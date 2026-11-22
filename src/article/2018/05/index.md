@@ -13,16 +13,15 @@ links:
 layout: layouts/base.njk
 ---
 
-  * [ Français ](/fr/article/2018/11/)
 
 [ ]( )
 
 Select Page
 
 [ <img src='/wp-content/uploads/2018/10/Family-04.webp' width='1080'
-height='675' alt='2018 FUNDRAISING DINNER' /> ](/fr)
+height='675' alt='2018 FUNDRAISING DINNER' /> ](/article/2018/05/04/fundraising-dinner/)
 
-##  [ 2018 FUNDRAISING DINNER ](/fr)
+##  [ 2018 FUNDRAISING DINNER ](/article/2018/05/04/fundraising-dinner/)
 
 4 May 2018
 

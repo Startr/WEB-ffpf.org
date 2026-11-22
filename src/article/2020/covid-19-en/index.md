@@ -14,7 +14,6 @@ links:
 layout: layouts/base.njk
 ---
 
-  * [ Français ](/fr/covid-19)
 
 [ ]( )
 

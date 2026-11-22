@@ -19,7 +19,6 @@ layout: layouts/base.njk
       * [ How to apply? ](/get-involved#apply)
     * [ Fundraising ](/get-involved#collecte)
   * [ Make a donation ](/donate/)
-  * [ Français ](/fr/sponsorship-tag/donate/)
 
 [ ]( )
 

@@ -14,13 +14,12 @@ links:
 layout: layouts/base.njk
 ---
 
-  * [ Français ]( /fr/article/2023/06/)
 
 [ ]( )
 
 Select Page
 
-##  [ Since 2009 ](/fr)
+##  [ Since 2009 ](/article/2023/06/23/since-2009/)
 
 23 June 2023
 

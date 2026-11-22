@@ -14,16 +14,15 @@ links:
 layout: layouts/base.njk
 ---
 
-  * [ Français ]( /fr/article/2018/11/)
 
 [ ]( )
 
 Select Page
 
 [ <img src='/wp-content/uploads/2018/10/GenevieveCote-Operating-1080x675.webp'
-width='1080' height='675' alt='UP COMING MISSION DECEMBER 2018' /> ](/fr)
+width='1080' height='675' alt='UP COMING MISSION DECEMBER 2018' /> ](/article/2018/11/05/up-coming-mission-december-2018/)
 
-##  [ UP COMING MISSION DECEMBER 2018 ](/fr)
+##  [ UP COMING MISSION DECEMBER 2018 ](/article/2018/11/05/up-coming-mission-december-2018/)
 
 5 November 2018
 

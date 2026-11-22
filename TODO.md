@@ -21,7 +21,30 @@
 
 ## High Priority
 
+- [ ] [SITE] **About page update and French reset** (Dr. D with Alexander, 2026-11-22): English first, then French twins of the English pages with the same design and photos
+  - [x] [WE] `/about-us/` history: the work began in India in 1988, the Foundation was established in 1993 (answers the founding-year question in the 2026-11-20 review)
+  - [x] [WE] `/about-us/` figure: the camps have treated over 250,000 patients to date (2026), with the Eye Foundation of America, CRHP, GCAM and FFPT; replaces "60,000"
+  - [x] [WE] `/about-us/` partnerships, before the board: Old Brewery Mission (since September 2025, up to 1,000 meals a month, volunteer doctors and nurses) and Generations Foundation (since September 2026, school breakfasts)
+  - [x] [WE] French pages off the site: `src/fr/` (61 files), the menu's "Français" link and 14 in-page links; `/fr/*` goes to the English twin with a 302 in `src/_redirects` until the new French is up
+  - [ ] [MANUALLY] Read the new English on `/about-us/`, then commit and push
+  - [ ] [WE] Proofread the rest of the English pages
+  - [ ] [WE] French twins of the English pages; a fluent reviewer reads them before they publish; then drop the 302s and restore the "Français" link
+  - [ ] [WE] A page for each partner, linked from `/about-us/`: Eye Foundation of America, CRHP, GCAM, FFPT, Old Brewery Mission, Generations Foundation
+  - [ ] [EXTERNAL] What GCAM stands for, and each new partner's leave to show its logo (Stakeholder: Dr. D)
+
 ### 27th Annual Dinner, 14 November 2026
+
+- [ ] [MIXED] **All nine sign-ups approved for the stage** (Alexander, 2026-11-14): status set in PocketBase on gala day; officer sign-off and the public list still to follow
+  - [x] [WE] `new` → `approved` with a `staff_notes` line, on Alexander's "Record now": Vinesh Saxena (Gold), Dr. Georges Sioufi, BMW Laval, Clinique PPE + Clinique Paro Prostho Excellence (Silver); all nine `consent_display=true` (2026-11-14 ~13:20)
+  - [x] [WE] On stage: 8 sponsors (the two Clinique forms are one sponsor) in the side-panel loops of the gala deck; see `OPS-Sage/runsheets/ffpf-gala-2026-11-14.md`
+  - [ ] [EXTERNAL] Dr. D signs off the five as officer (Stakeholder: Dr. D)
+  - [ ] [MANUALLY] Merge the two Clinique records, or mark one as the duplicate
+  - [ ] [WE] Public list: `scripts/sponsors-pull.mjs`, then build; [MANUALLY] Alexander commits and pushes
+  - [x] [WE] Sponsor dashboard refreshed from PocketBase: nine approvals logged to `followup_events` (Studio session, 2026-11-14 19:40 UTC)
+  - [ ] [MANUALLY] On the Studio: Alexander's yes for the dashboard notes (Clinique pair as one sponsor; officer sign-off owed). Until then it counts 9 sign-ups, $6,500; the real figure is 8 sponsors, $6,000
+- [ ] [MIXED] **Square vs PocketBase payments** (Alexander, 2026-11-14): a sponsor reports a Square receipt, yet every sign-up shows `paid=false`; reconcile after the gala
+  - [ ] [WE] List Square payments for the Gold and Silver links since 2026-11-01; match them to sign-ups by organisation
+  - [ ] [MANUALLY] Alexander confirms each match; then `paid` and `payment_ref` are set in PocketBase
 
 - [ ] [SITE] **Sponsor page and sign-ups for the 27th Annual Dinner** (Alexander, 2026-10-22): a landing page with the Gold and Silver tiers and a sign-up form (name, organisation, contact, tier, logo); approved sponsors feed the "Website recognition" the flyer promises
   - [x] [EXTERNAL] Vinod approved it as items 13 and 14 (2026-10-23); deadline 7 Nov in Alexander's reply
@@ -105,6 +128,9 @@
   - [ ] [WE] Once approved: "video or images" in `src/_data/dinner2026.js`, which changes the live sponsor table; a fluent review of the French line
   - [ ] [WE] Flyers on `/sponsors/` (block built, off until files exist): `PUBLISH=en bun docs/flyers/dinner-2026/build.ts` after items 1, 3, 4; `fr` after item 2 and the fluent review
   - [ ] [MANUALLY] Ticket form: Alexander installs `pb/apps-script/tickets.gs` and runs the backfill, only after item 8 of sign-off #2 is approved
+- [ ] [MIXED] **Gala night screen** (Alexander, 2026-11-14): decks, videos and sponsor panels on the hall's wide screen; run sheet `OPS-Sage/runsheets/ffpf-gala-2026-11-14.md`
+  - [ ] [MANUALLY] Run of show, screen size and input, the designer's repo
+  - [ ] [WE] Wide stage page at the real size, tested in the browser
 - [ ] Donor Appreciation Dinner — 2026 Camp Thank-You Presentation
   - [ ] [EXTERNAL] Content & Media To Confirm (Stakeholder: Vinod / Dr. D)
   - [ ] Adding logo to

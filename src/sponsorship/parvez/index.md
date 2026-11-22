@@ -32,7 +32,6 @@ Tags: [ burn ](/sponsorship-tag/burn/) , [ donate ](/sponsorship-
 tag/donate/) , [ heal ](/sponsorship-tag/heal/) , [ surgery
 ](/sponsorship-tag/surgery/)
 
-  * [ Description ](/fr)
 
 ##  Description
 
