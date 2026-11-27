@@ -1,0 +1,11 @@
+---
+layout: layouts/base.njk
+lang: en
+big_image: /wp-content/uploads/2018/11/Volunteer-Student-0101.webp
+eleventyComputed:
+  title: "{{ copy[lang]['get-involved'].title }}"
+  subtitle: "{{ copy[lang]['get-involved'].subtitle }}"
+  description: "{{ copy[lang]['get-involved'].description }}"
+---
+{#- Text and photos: src/_data/copy/en/get-involved.yml. Design: src/_includes/pages/get-involved.njk. -#}
+{% include "pages/get-involved.njk" %}

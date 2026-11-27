@@ -5,5 +5,3 @@
 # The pay pages are a step after sign-up, not pages to find in search.
 /sponsors/pay/*
   X-Robots-Tag: noindex, nofollow
-/fr/commanditaires/paiement/*
-  X-Robots-Tag: noindex, nofollow

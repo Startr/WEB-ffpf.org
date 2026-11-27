@@ -1,0 +1,11 @@
+---
+layout: layouts/base.njk
+lang: en
+big_image: /public/uploads/webp/Jamkhed-Mission-2017.webp
+eleventyComputed:
+  title: "{{ copy[lang].mission.title }}"
+  subtitle: "{{ copy[lang].mission.subtitle }}"
+  description: "{{ copy[lang].mission.description }}"
+---
+{#- Text and photos: src/_data/copy/en/mission.yml. Design: src/_includes/pages/mission.njk. -#}
+{% include "pages/mission.njk" %}

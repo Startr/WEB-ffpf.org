@@ -1,5 +1,6 @@
-{#- The sponsor page, English and French: src/sponsors/index.njk and
-    src/fr/commanditaires/index.njk set `lang` and the strings `t`. -#}
+{#- The sponsor page: src/sponsors/index.njk sets `lang` and the strings `t`.
+    It still takes `lang: fr`; the old French page went with the rest of the
+    old French site (2026-11-22, in git at 9bfe54c). -#}
 {%- set d = dinner2026 -%}
 <div style="{{ ui.section }}; --pt:1.5rem">
   {% include "sponsors/levels.njk" %}

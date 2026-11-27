@@ -1,0 +1,46 @@
+# Text on every page: the menu and the footer (src/_includes/layouts/base.njk,
+# src/_includes/layouts/base/nav.html). Links go to the English pages; on a
+# French page they go to the French twin once it is published.
+# The legal name and CRA number are fixed in base.njk, never translated.
+
+skip: Skip to main content
+logo_alt: Freedom From Poverty Foundation
+
+menu:
+  - label: About Us
+    href: /about-us/
+    items:
+      - { label: Humble Beginning, href: "/about-us#humble" }
+      - { label: Our Vision, href: "/about-us#vision" }
+      - { label: Our Values, href: "/about-us#values" }
+      - { label: Our Partnerships, href: "/about-us#partner" }
+      - { label: Board Of Directors, href: "/about-us#board" }
+  - label: Past Camps
+    href: /mission
+    items:
+      - { label: 2025 Camps, href: "/mission#camps-2025" }
+      - { label: 2024 Camps, href: "/mission#camps-2024" }
+      - { label: 2023 Camp, href: "/mission#camps-2023" }
+      - { label: 2020 Camp, href: "/mission#camps-2020" }
+  - label: Get Involved
+    href: /get-involved
+    items:
+      - { label: How to Apply?, href: "/get-involved#apply" }
+      - { label: Fundraising, href: "/get-involved#fundraising" }
+      - { label: Make a Donation, href: /donate }
+      - { label: Sponsorship, href: "/get-involved#sponsorship" }
+
+buttons:
+  - { label: Volunteer, href: "/get-involved#volunteer" }
+  - { label: Donate, href: /donate }
+
+footer:
+  links:
+    - { label: Contact Us, href: /contact/ }
+    - { label: Follow us on Facebook, href: "https://www.facebook.com/freedomfrompoverty/" }
+    - { label: Follow us on Instagram, href: "https://www.instagram.com/ffpf_org?igsh=MXF4d2tjZGF6dHRhMw==" }
+    - { label: Donate, href: /donate }
+  org: Freedom From Poverty Foundation
+  address: 1333 Stravinski Avenue, Brossard, QC J4X 2C5
+  cra_label: "CRA Registration #:"
+  copyright: Copyright © Freedom From Poverty Foundation

@@ -1,0 +1,71 @@
+# Machine-translated draft of en/mission.yml (scripts/translate.mjs).
+# Edit the French freely: the next run keeps it unless the English changes.
+# A fluent reviewer reads the page, then sets _translation.reviewed: true
+# and reviewed_by: "Name, date", which publishes it.
+title: CAMPS
+subtitle: Des soins au-delà des limites, l’espoir à portée de main
+description: La Fondation de la Libération de la Pauvreté, une fondation à but non lucratif, travaille à briser le cycle de la pauvreté dans les familles au moyen de missions chirurgicales, éducatives et communautaires. Chaque dollar recueilli sert à améliorer la qualité de vie de la population de cette région et à l’aider à devenir autonome, à court, moyen et long terme.
+camps:
+  heading: CAMPS PASSÉS
+  items:
+    - heading: "2025\_: Camps"
+      body: |
+        En janvier 2025, le **Subhash Khanna Dental Camp** et le **Sanmukh and Narinder Singh Camp** ont eu un impact remarquable sur leurs communautés. Le Subhash Khanna Dental Camp a offert des soins dentaires experts à des personnes mal desservies, redonnant le sourire et favorisant la santé buccodentaire avec précision et attention. Pendant ce temps, le **Sanmukh and Narinder Singh Camp** a fourni des services de santé complets, répondant aux besoins médicaux de nombreuses personnes avec compassion et dévouement. Les deux camps ont incarné l’esprit de service, laissant un héritage durable d’espoir, de bien-être et de changement positif.
+    - heading: "2024\_: Camps"
+      body: |
+        En 2024, cinq camps médicaux exceptionnels ont éclairé la voie du service et des soins pour des communautés mal desservies partout en Inde. [Dwivedi-Sareen surgical Camp (février 2024)](https://www.youtube.com/watch?v=XtDvWp_1qS0) a offert en février des interventions chirurgicales qui ont changé des vies, redonnant santé et espoir à d’innombrables personnes. Parallèlement, [Subhash Khanna dental Camp (février 2024)](https://www.youtube.com/watch?v=hpwwiXflmCc&t=1s) a apporté des soins dentaires experts, assurant des sourires plus sains et un mieux-être. En mars, [Sanmukh and Narinder Singh Camp (mars 2024)](https://youtu.be/TgCtOl-AM88) a étendu sa portée compatissante, offrant des services de santé complets avec dévouement et chaleur. Plus tard en octobre, [Vinesh Saxena Family Foundation (octobre 2024)](https://drive.google.com/file/d/1OWMq-OBXS5yYpzZUo_XRdGlTD22pd-lV/view) a poursuivi cette noble mission en répondant à des besoins de santé critiques avec une générosité et une sollicitude inégalées. **Chanan Singh Soor And Nasib Kaur Soor Camp** en décembre a encore enrichi cette mission en offrant des soins spécialisés et un soutien indéfectible aux personnes dans le besoin. Ensemble, ces camps ont témoigné de la puissance de la compassion collective et de l’engagement indéfectible à améliorer des vies.
+    - heading: "Février 2023\_: Suyagya Vasishta Arya Camp"
+      body: |
+        Après l’éclosion de la COVID-19 au début de 2020, trois camps chirurgicaux prévus ont été annulés, et les fonds alloués ont servi à fournir des ressources essentielles à Jamkhed, notamment de l’oxygène, des médicaments intraveineux, des masques et des installations de quarantaine, car l’isolement était presque impossible dans les foyers ruraux.
+
+        Grâce aux fonds recueillis lors du souper de la Fondation de la Libération de la Pauvreté en novembre 2022, les camps chirurgicaux ont repris en 2023, avec plusieurs centaines de chirurgies orthopédiques qui ont changé des vies réalisées à Julia’s Hospital, à Jamkhed. Des pharmaciens locaux ont aussi travaillé aux côtés de leurs homologues pour améliorer la gestion des médicaments à risque élevé, en créant des protocoles d’urgence. Ces chirurgies ont rétabli la fonctionnalité et aidé des personnes à sortir du cycle de la pauvreté, transformant ainsi de nombreuses vies au passage
+    - heading: "Février 2020\_: Upper & Lower Surgery Camp"
+      body: |
+        En février 2020, nous avons envoyé seize professionnels de Montréal, au Québec, ainsi qu’une équipe d’Australie composée d’un orthopédiste et d’un agent de communications, ce qui nous a permis de réaliser 64 chirurgies. Notre équipe s’est concentrée sur les chirurgies orthopédiques, rétablissant la fonctionnalité des personnes et brisant le cycle de la pauvreté.
+years:
+  - text: |
+      Les camps ont eu lieu à Julia Hospital, à Jamkhed. Au cours de la dernière année, nous avons effectué l’évaluation médicale de centaines de personnes, parmi lesquelles nous avons sélectionné 150 patients jugés comme étant les plus prioritaires.
+  - text: |
+      La Fondation de la Libération de la Pauvreté a fait don à Julia Hospital, à Jamkhed, d’équipement médical spécialisé, dont un dermatome pour les greffes de peau et de l’équipement actualisé pour la salle de stérilisation, répondant ainsi aux besoins particuliers de la communauté. La population de Jamkhed a exprimé sa profonde gratitude, et de nombreux patients de 2016 sont revenus remercier la Fondation pour les chirurgies qui ont changé des vies. En 2017, trois missions chirurgicales ont été menées, au bénéfice de 224 patients, financées par le soutien de la Fondation aux missions italiennes, australiennes et québécoises.
+  - text: |
+      La Fondation de la Libération de la Pauvreté a réalisé sa première mission chirurgicale. Une équipe de spécialistes de Montréal a prodigué des soins à 77 patients, en réalisant principalement des opérations orthopédiques et des libérations de contractures cicatricielles avec greffes de peau. Les opérations ont été réalisées sur des personnes présentant une ou plusieurs incapacités, de naissance ou à la suite d’un accident, qui les maintenaient dans la dépendance ou les empêchaient de travailler. Une équipe d’étudiants en médecine a assuré les soins postopératoires. Ils ont travaillé par visioconférence avec une ergothérapeute de Montréal, Mme Brisebois.
+  - text: "Au fil des ans, la Fondation a fonctionné grâce à la générosité et aux compétences de ses bénévoles. La Fondation de la Libération de la Pauvreté a fait don de médicaments et de fournitures médicales pour préparer les salles d’opération en vue de futures missions chirurgicales. Elle a aussi organisé la logistique des missions chirurgicales avec des chirurgiens et des professionnels de la santé de différents pays\_: Montréal, Canada\_; Milan, Italie\_; et Canberra, Australie.\n"
+  - text: "De nombreux professionnels de la santé (chirurgiens, anesthésiologistes et infirmières) se sont adressés à la Fondation de la Libération de la Pauvreté pour offrir leur expertise en vue de la création de missions chirurgicales. Nous avons commencé à préparer les premières missions chirurgicales\_: planification financière, logistique, médicaments et équipement opératoire.\n"
+  - text: |
+      La Fondation de la Libération de la Pauvreté a financé un programme qui formait des travailleurs de la communauté à la construction de maisons en ciment. La technologie de coffrage introduite en 2011 est encore utilisée aujourd’hui.
+  - text: |
+      La Fondation de la Libération de la Pauvreté a financé la production de 400 prothèses Jaipur Foot en 2014, conçues pour la vie rurale, et a envoyé une équipe pour une mission de chirurgie de la cataracte dirigée par le Dr Fortin, un ophtalmologiste de Montréal. De plus, la Fondation a soutenu un programme d’éducation prénatale et postnatale à Jamkhed, dirigé par l’infirmière Marie-Josée Lévesque et la vidéaste Brigitte Breault, contribuant à améliorer le suivi des grossesses et l’éducation des femmes dans la communauté.
+  - text: |
+      La Fondation de la Libération de la Pauvreté, en collaboration avec des entreprises du Québec, a fait don de panneaux de coffrage et partagé son expertise en matière de durabilité, formant la communauté de Jamkhed à la construction de maisons. La Fondation a aussi financé la formation de travailleurs sociaux dans le village, en mettant l’accent sur la santé des femmes et des nouveau-nés, permettant aux travailleurs sociaux d’offrir des soins primaires essentiels et d’améliorer l’accessibilité aux soins de santé.
+thanks:
+  heading: Remerciements particuliers à tous les professionnels
+  quote: "«\_Aux patients qui nous ont confié leurs soins et aux bénévoles et professionnels qui ont donné sans compter leur temps et leur expertise — votre compassion et votre dévouement ont été les véritables piliers de la guérison. Un merci particulier à chaque main qui a servi et à chaque cœur qui a donné\_»"
+_translation:
+  from: en
+  via: openrouter
+  model: deepseek/deepseek-v4.1-flash
+  date: '2026-11-22'
+  reviewed: false
+  source_hashes:
+    title: eb37eb108816
+    subtitle: 00f923dcd78b
+    description: 2e517ff25b69
+    camps.heading: 590d328a1f65
+    camps.items.0.heading: f83ff74a9791
+    camps.items.0.body: 97ed1b7f9f4a
+    camps.items.1.heading: e82b6cdae4ee
+    camps.items.1.body: 0dc11507d1aa
+    camps.items.2.heading: 16297273026f
+    camps.items.2.body: ffc76057004a
+    camps.items.3.heading: ff3762f4d62f
+    camps.items.3.body: bba38aee6fa6
+    years.0.text: 7464265d806d
+    years.1.text: 70c31ea68f45
+    years.2.text: c2e2397d0734
+    years.3.text: e2ffa0148ae2
+    years.4.text: b06cca2ce1d2
+    years.5.text: 87c70e981a7f
+    years.6.text: 883d35554b6a
+    years.7.text: 55f099f67d83
+    thanks.heading: 169dd62128ed
+    thanks.quote: 512ad5e0b281

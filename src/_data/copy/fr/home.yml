@@ -1,0 +1,54 @@
+# Machine-translated draft of en/home.yml (scripts/translate.mjs).
+# Edit the French freely: the next run keeps it unless the English changes.
+# A fluent reviewer reads the page, then sets _translation.reviewed: true
+# and reviewed_by: "Name, date", which publishes it.
+title: La Fondation de la Libération de la Pauvreté
+description: La Fondation de la Libération de la Pauvreté, un organisme sans but lucratif, œuvre pour briser le cycle de la pauvreté dans les familles au moyen de missions chirurgicales, éducatives et communautaires. Chaque dollar recueilli sert à améliorer la qualité de vie de la population de cette région et à l’aider à devenir autonome, à court, moyen et long terme.
+intro:
+  heading: Briser le cycle de la pauvreté des plus défavorisés
+  tagline: Nous transformons des vies grâce à l’accès à l’éducation et aux soins de santé
+  body: |
+    La Fondation de la Libération de la Pauvreté est un organisme sans but lucratif qui s’engage à briser le cycle de la pauvreté. Par l’entremise d’initiatives médicales, éducatives et communautaires, nous donnons aux familles les moyens de créer des possibilités de croissance durable et d’autonomie.
+
+    Chaque dollar que vous versez a un impact direct sur les communautés, en améliorant la qualité de vie et en aidant les gens à acquérir une résilience et une autonomie à long terme.
+
+    Notre mission est portée par un réseau mondial de bénévoles dévoués, notamment des médecins, des infirmières, des ergothérapeutes, des professionnels de la santé publique, des comptables, des étudiants et des experts de divers domaines. Ces personnes passionnées partagent généreusement leur temps et leurs compétences pour nous aider à réaliser notre vision, soit **« briser le cycle de la pauvreté pour les plus défavorisés. »**
+videos:
+  title: Lecteur vidéo YouTube
+donate:
+  photo:
+    alt: Veuillez donner
+gala:
+  label: Annonce du 27e gala annuel
+  close: Fermer l’annonce
+  poster:
+    alt: 27e gala annuel — 14 novembre 2026, Le Châteaubriand. Ouvrir la page 2026.
+  previous: Affiche précédente
+  next: Affiche suivante
+  choose: Choisir l’affiche
+  reopen: 27e gala annuel — 14 nov.
+  dot: Afficher l’affiche {n} sur {total}
+  poster_alt: Affiche {n} sur {total} du 27e gala annuel — 14 novembre 2026, Le Châteaubriand. Ouvrir la page 2026.
+_translation:
+  from: en
+  via: openrouter
+  model: deepseek/deepseek-v4.1-flash
+  date: '2026-11-22'
+  reviewed: false
+  source_hashes:
+    title: 6f1d19ec5930
+    description: 2e517ff25b69
+    intro.heading: 0ec6d3849b44
+    intro.tagline: 461c583a5899
+    intro.body: fcc3adc7fd59
+    videos.title: b72981e97064
+    donate.photo.alt: 949d7efe792e
+    gala.label: 22b04b77cc36
+    gala.close: c839466c7bd5
+    gala.poster.alt: c59f23e7a19c
+    gala.previous: 58ce9b0115cf
+    gala.next: 2dacb59e7d24
+    gala.choose: 2dfe2c0457a9
+    gala.reopen: b98e0e567565
+    gala.dot: ceed59a824d3
+    gala.poster_alt: 141b7a0d1b38

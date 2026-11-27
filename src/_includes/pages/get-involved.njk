@@ -1,0 +1,114 @@
+{#- The Get Involved page's design, shared by every language. The text and
+    photos are in src/_data/copy/<lang>/get-involved.yml; the page sets `lang`.
+    Prose comes through the `md` filter, whose bare <p> tags are given the
+    page's paragraph styles here, so the styles stay in the design. -#}
+{%- set c = copy[lang]["get-involved"] -%}
+{%- set justify = '<p style="--ta:justify">' -%}
+ <h2 class="line" style="--c:red;" id="donation"> {{ c.donation.heading }} </h2>
+<div style="--d:flex;--w:100%; --fd:column; --fd-sm:row">
+    <div style="flex:1;">
+        <br>
+            {{ c.donation.body | md | replace("<p>", justify) | safe }}
+    </div>
+    <div style="flex:1;--d:flex;--jc:center;--ai:center;">
+        <a href="{{ c.donation.button.href | twin(lang) }}">
+            <button style="--px:40px;--scale-hvr:115%;"> {{ c.donation.button.label }} </button>
+        </a>
+    </div>
+</div>
+
+<div>
+    <h2 class="line" style="--c:red;" id="volunteer"> {{ c.volunteer.heading }} </h2>
+    <h3 style="--c:gray;--ta:center;"> {{ c.volunteer.subheading }} </h3>
+    <div style="--d-sm:flex;--fd:column-reverse; --fd-sm: row;--fw:wrap;--jc:center;--ai:center;">
+        <div style="flex:1;min-width:45%;">
+            {{ c.volunteer.body | md | replace("<p>", justify) | safe }}
+            <p> {{ c.volunteer.join.text }} <a href="{{ c.volunteer.join.href | twin(lang) }}"> {{ c.volunteer.join.label }}</a></p>
+            <p> {{ c.volunteer.email.label }} <a href="{{ c.volunteer.email.href }}">{{ c.volunteer.email.text }}</a></p>
+        </div>
+        {%- for photo in c.volunteer.photos %}
+        <div style="flex:1;min-width:45%;">
+            <img src="{{ photo.src }}" style="--p:8%;" alt="{{ photo.alt }}">
+        </div>
+        {%- endfor %}
+        <div style="flex:1;min-width:45%;">
+            {%- for question in c.volunteer.questions %}
+            <h4> {{ question.heading }} </h4>
+            {{ question.body | md | replace("<p>", justify) | safe }}
+            {%- endfor %}
+        </div>
+    </div>
+</div>
+
+<div>
+    <h2 class="line" style="--c:red;" id="apply"> {{ c.apply.heading }} </h2>
+    <div style="--d:flex;flex-wrap:wrap;--jc:center;--ai:start">
+        {#- The first card has always lacked --ai:start; kept as it was. #}
+        {%- for step in c.apply.steps %}
+        <div style="flex:1;-d:flex;flex-direction:column;text-align:center;{% if not loop.first %}--ai:start;{% endif %}--p:2%;">
+            <h4 style="--c:red;--ta:center;--scale-hvr:110%;"> {{ step.label }}</h4>
+            <i class="fas fa-angle-double-down" style="--c:red;"></i>
+            <h4> {{ step.heading }} </h4>
+            <p>{{ step.text }}</p>
+        </div>
+        {%- endfor %}
+    </div>
+</div>
+
+<div>
+    <h2 class="line" style="--c:red;" id="fundraising"> {{ c.fundraising.heading }} </h2>
+    <h3 style="--c:gray;--ta:center;">{{ c.fundraising.subheading }}</h3>
+    <h4 style="--c:gray;--ta:center;"> {{ c.fundraising.when }}</h4>
+    <div style="--d-sm:flex;">
+        <div style="flex:2;--p:2%;">
+            <h4 style="--c:gray"> {{ c.fundraising.details.heading }} </h4>
+            {{ c.fundraising.details.body | md | replace("<p>", justify) | safe }}
+            <div style="--d-sm:flex;">
+                <div style="flex:1;">
+                    {%- for photo in c.fundraising.details.photos %}
+                    <img src="{{ photo.src }}"{% if photo.alt %} alt="{{ photo.alt }}"{% endif %}>
+                    {%- endfor %}
+                </div>
+                <div style="flex:2;">
+                    {{ c.fundraising.details.more | md | replace("<p>", '<p style="--p:4%;--ta:justify;">') | safe }}
+                </div>
+            </div>
+        </div>
+        <div style="flex:1;--p:2%; --ta: center;
+    --ta-sm: left;">
+            <h4 style="--c:gray;"> {{ c.fundraising.tickets.heading }} </h4>
+            <p> {{ c.fundraising.tickets.email.label }} <a href="{{ c.fundraising.tickets.email.href }}">{{ c.fundraising.tickets.email.text }}</a></p>
+            <p><strong> {{ c.fundraising.tickets.cost.label }}</strong></p>
+            {%- for price in c.fundraising.tickets.cost.prices %}
+            <p><strong> {{ price }}</strong></p>
+            {%- endfor %}
+            <a href="{{ c.fundraising.tickets.button.href | twin(lang) }}">
+                <button style="--px:40px;--scale-hvr:115%;"> {{ c.fundraising.tickets.button.label }} </button>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div>
+    <h2 class="line" style="--c:red;" id="sponsorship"> {{ c.sponsorship.heading }}</h2>
+    <h3 style="--c:gray;--ta:center;">{{ c.sponsorship.subheading }}</h3>
+    {#- {href} and {deadline} in the note: see its comment in the YAML. #}
+    {%- set note = c.sponsorship.note
+         | replace("{href}", c.sponsorship.href | twin(lang))
+         | replace("{deadline}", dinner2026.deadline[lang]) %}
+    {{ note | md | replace("<p>", '<p style="--ta:center">') | safe }}
+    <div>
+    <div style="--d:flex;flex-wrap:wrap;--jc:center;--ai:start">
+        {#- As with the steps, the first card lacks --ai:start. #}
+        {%- for camp in c.sponsorship.camps %}
+        <div style="flex:1;-d:flex;flex-direction:column;text-align:center;{% if not loop.first %}--ai:start;{% endif %}--p:2%;">
+            <a href="{{ camp.href | twin(lang) }}" style="text-decoration: none; color: inherit;">
+                <h4 style="--c:red;--ta:center;--scale-hvr:110%;"> {{ camp.heading }}</h4>
+                <i class="fas fa-angle-double-down" style="--c:red;"></i>
+                <img src="{{ camp.photo.src }}"{% if camp.photo.alt %} alt="{{ camp.photo.alt }}"{% endif %}>
+            </a>
+            <p style="font-size: 0.8rem; margin-top: 0.5rem;">{{ camp.note }}</p>
+        </div>
+        {%- endfor %}
+{#- The page has always ended here, with this section's three outer <div>s
+    left open; the browser closes them at </section>. Kept as it was. #}

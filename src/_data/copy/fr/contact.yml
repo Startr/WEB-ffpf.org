@@ -1,0 +1,42 @@
+# Machine-translated draft of en/contact.yml (scripts/translate.mjs).
+# Edit the French freely: the next run keeps it unless the English changes.
+# A fluent reviewer reads the page, then sets _translation.reviewed: true
+# and reviewed_by: "Name, date", which publishes it.
+heading: Contact
+address:
+  heading: Adresse
+  org: Fondation de la Libération de la Pauvreté
+  lines:
+    - 1333, avenue Stravinski
+    - Brossard (Québec) J4X 2C5
+  map:
+    title: Carte du 1333, avenue Stravinski, Brossard
+hours:
+  heading: Heures d’ouverture
+  lines:
+    - 'Du lundi au vendredi : de 9 h à 17 h'
+    - 'Samedi et dimanche : de 11 h à 16 h'
+email:
+  label: 'Courriel :'
+phone: 'Téléphone : 514 946-1756'
+_translation:
+  from: en
+  via: openrouter
+  model: deepseek/deepseek-v4.1-flash
+  date: '2026-11-22'
+  reviewed: false
+  check:
+    - 'hours.lines.0: check the numbers (00 00 5 9 became 17 9)'
+    - 'hours.lines.1: check the numbers (00 00 11 4 became 11 16)'
+  source_hashes:
+    heading: 2b5c3d26721a
+    address.heading: 56ef8f20955f
+    address.org: 7bd35e4c08f9
+    address.lines.0: 8184292ceb16
+    address.lines.1: 8a6e59f838a9
+    address.map.title: 941fc351021b
+    hours.heading: 2f24d441ed2f
+    hours.lines.0: 3dd6debfcf75
+    hours.lines.1: 5cb79d1366b0
+    email.label: 17507dcf8457
+    phone: a6e3eb423b24

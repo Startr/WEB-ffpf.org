@@ -1,0 +1,9 @@
+# Names scripts/translate.mjs must use, per language. The model keeps every
+# other proper name as it is. Add a line when a reviewer settles a name.
+fr:
+  Freedom From Poverty Foundation: Fondation de la Libération de la Pauvreté
+  Freedom from Poverty Foundation: Fondation de la Libération de la Pauvreté
+  Old Brewery Mission: Mission Old Brewery
+  Comprehensive Rural Health Project: Comprehensive Rural Health Project
+  Eye Foundation of America: Eye Foundation of America
+  Concordia University: Université Concordia

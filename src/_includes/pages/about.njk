@@ -1,0 +1,137 @@
+{#- The About page's design, shared by every language. The text and photos are
+    in src/_data/copy/<lang>/about.yml; the page sets `lang`. -#}
+{%- set c = copy[lang].about -%}
+<article>
+  <br>
+  <br>
+  <div>
+    <h3 class="line" style="--c:red;" id="humble"> {{ c.history.heading }} </h3>
+    <div style="--d:flex;--fd:column;--fd-md:row;">
+      <div style="flex:3;--d:flex;--fd:column;--jc:center;">
+        {%- for photo in c.history.photos %}
+        <img src="{{ photo.src }}" alt="{{ photo.alt }}" style="padding:4%;">
+        {%- endfor %}
+      </div>
+      <div style="flex:5;flex-direction:column;--jc:center;--d:flex;padding:4%;--ta-md:justify;">
+        <h4 style="--c:red;--translatex-hvr:20px;"> {{ c.history.period }}</h4>
+        {{ c.history.body | md | safe }}
+      </div>
+    </div>
+  </div>
+
+  <br>
+  <br>
+  <div>
+    <h3 class="line" style="--c:red;" id="vision"> {{ c.vision.heading }}</h3>
+  </div>
+  <br>
+  <br>
+  <div>
+    <div style="display: flex;">
+      <div class="cell" style="background-color:white; flex: 2;">
+        <img src="{{ c.vision.photo.src }}" alt="{{ c.vision.photo.alt }}">
+      </div>
+      <div class="cell" style="background-color:white; flex: 1; display: flex; align-items: center; text-align: justify;">
+        <div>{{ c.vision.body | md | safe }}</div>
+      </div>
+    </div>
+
+    <br>
+    <br>
+    <div>
+      <h3 class="line" style="--c:red;" id="values"> {{ c.values.heading }}</h3>
+    </div>
+    <br>
+    <br>
+    <div style="--d:grid; --gtc-sm:repeat(auto-fit, minmax(100px, 1fr)); gap:1em;">
+      {%- for value in c.values.items %}
+      <div class="wow zoomInDown" style="--d:flex;flex-direction:column;align-items: center; text-align: center;">
+        <i class="fas {{ value.icon }} fa-4x" aria-hidden="true"></i>
+        <br>
+        <p style="--ta:center;">
+          <em style="--c:red;">{{ value.label }} </em><br> {{ value.text }}
+        </p>
+      </div>
+      {%- endfor %}
+    </div>
+
+    <br>
+    <br>
+    <div>
+      <h3 class="line" style="--c:red;" id="partner"> {{ c.partnerships.heading }}</h3>
+    </div>
+    <br>
+    <br>
+    {%- for partner in c.partnerships.partners %}
+    <div style="--jc:center;--d:flex;">
+      {%- if partner.logo.href %}
+      <a href="{{ partner.logo.href }}" rel="noopener noreferrer" target="_blank">
+        <img src="{{ partner.logo.src }}" alt="{{ partner.logo.alt }}">
+      </a>
+      <a href="{{ partner.logo.href }}" rel="noopener noreferrer" target="_blank" style="--as: center;">
+        {{ partner.logo.href }} </a>
+      {%- else %}
+      <img src="{{ partner.logo.src }}" alt="{{ partner.logo.alt }}">
+      {%- endif %}
+    </div>
+    <div style="--d:grid; --gtc-sm:repeat(auto-fit, minmax(500px, 1fr));">
+      <div class="cell-white" style="--ta-md:justify;">
+        {{ partner.body | md | safe }}
+      </div>
+      {%- for item in partner.media %}
+      <div class="cell-white">
+        {%- if item.video %}
+        <div style="--d:flex;--jc:center;--ai:center;--h:40vh;" class="plyr__video-embed">
+          <iframe src="{{ item.video }}" title="{{ item.caption }}"
+            style="--w:100%;--h:100%" allowfullscreen allowtransparency allow="autoplay"></iframe>
+        </div>
+        {%- else %}
+        <img src="{{ item.src }}" alt="{{ item.caption }}">
+        <div class="title-overlay" aria-hidden="true"> {{ item.caption }} </div>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+
+    <div style="--d:grid; --gtc-sm:repeat(auto-fit, minmax(500px, 1fr));">
+      {%- for partner in c.partnerships.more %}
+      <div class="cell-white" style="--ta-md:justify;">
+        <h4 style="--c:red;"> {{ partner.heading }}</h4>
+        {{ partner.body | md | safe }}
+      </div>
+      {%- endfor %}
+    </div>
+    <br>
+    <br>
+    <div>
+      <h3 class="line" style="--c:red;" id="board"> {{ c.board.heading }}</h3>
+      <br>
+      <p> {{ c.board.intro }}</p>
+    </div>
+    <br>
+    <div style="--d: flex; --fw: wrap; --jc: center; gap:1em; font-family: 'Abel', Helvetica, Arial;">
+      <style>
+        .cell {
+          width: 300px;
+        }
+
+        .cell p {
+          line-height: normal;
+        }
+
+        .cell p:first-of-type {
+          line-height: 0.96;
+        }
+      </style>
+      {%- for member in c.board.members %}
+      <div class="cell wow flipInY" style="--shadow:6;--levitate-hvr:5;">
+        <img class="image-dir" src="{{ member.photo }}" alt="{{ member.name | join(' ') }}" style="--w:100%;">
+        <p style="text-align:center;--c:white;"> {% for line in member.name %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %} </p>
+        <p style="--c:rgb(67, 67, 67);"> {{ member.role }}</p>
+        <p style="--c:white"> {{ member.job }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+    <br>
+</article>

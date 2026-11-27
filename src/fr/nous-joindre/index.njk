@@ -1,0 +1,8 @@
+---
+layout: layouts/base.njk
+copyKey: contact
+eleventyComputed:
+  title: "{{ copy.fr.contact.heading }}"
+---
+{#- The French twin of /contact/: same design, text from src/_data/copy/fr/contact.yml. -#}
+{% include "pages/contact.njk" %}

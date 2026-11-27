@@ -9,6 +9,8 @@
     "admin": "npx decap-server & cd src && npx @11ty/eleventy --serve --output=../dist",
     "build": "cd src && npx @11ty/eleventy --output=../dist",
     "buildfresh": "rm -rf dist && mkdir dist && cd src && npx @11ty/eleventy --output=../dist",
+    "translate": "node scripts/translate.mjs",
+    "translate:test": "node --test scripts/translate/",
     "srvsrc": "cd src && python -m http.server 8000 && cd ..",
     "setup": "cd utils && pipenv install",
     "unstylish": "cd utils && pipenv run ./_unstylish.py ../src/",

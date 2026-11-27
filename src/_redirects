@@ -17,9 +17,10 @@
 /pages/pt/*                 /                301
 /comments/feed/             /                301
 
-# The French pages are off the site while they are rebuilt from the English
-# pages (2026-11-22). Temporary (302): each address goes to its English twin.
-# Drop this block when the new French is up.
+# The old French site is gone (2026-11-22; in git at 9bfe54c). Until each new
+# French page is reviewed and published, its address goes to the English twin
+# (302, temporary). No rule here has `!`, so a published page shadows its rule;
+# drop the rules once every twin is up. Addresses: src/_plugins/french.js.
 /fr                                         /                          302
 /fr/a-propos/                               /about-us/                 302
 /fr/mission/                                /mission/                  302

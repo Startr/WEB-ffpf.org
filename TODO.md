@@ -28,9 +28,23 @@
   - [x] [WE] French pages off the site: `src/fr/` (61 files), the menu's "Français" link and 14 in-page links; `/fr/*` goes to the English twin with a 302 in `src/_redirects` until the new French is up
   - [ ] [MANUALLY] Read the new English on `/about-us/`, then commit and push
   - [ ] [WE] Proofread the rest of the English pages
-  - [ ] [WE] French twins of the English pages; a fluent reviewer reads them before they publish; then drop the 302s and restore the "Français" link
+  - [ ] [WE] French twins: see the card below
   - [ ] [WE] A page for each partner, linked from `/about-us/`: Eye Foundation of America, CRHP, GCAM, FFPT, Old Brewery Mission, Generations Foundation
   - [ ] [EXTERNAL] What GCAM stands for, and each new partner's leave to show its logo (Stakeholder: Dr. D)
+
+- [ ] [SITE] **Copy in YAML and Markdown, French drafted by machine** (Alexander, 2026-11-22): text and photos in `src/_data/copy/<lang>/<page>.yml`, design in `src/_includes/pages/<page>.njk`; replaces the old French Translation Correction card
+  - [x] [WE] Old French removed: `src/fr/` (61 files), `src/_data/links/fr/`, `links/years/fr/`, the `/fr/commanditaires/paiement/*` header; all in git at `9bfe54c`
+  - [x] [WE] `/about-us/`, `/contact/`, the menu and the footer read their text from YAML (`about`, `contact`, `site`); built text and photos unchanged
+  - [x] [WE] `/`, `/mission/` and `/get-involved/` to YAML (`home`, `mission`, `get-involved`), with French stubs for all five pages; built text and photos unchanged (2026-11-22)
+  - [x] [WE] `scripts/translate.mjs`: only changed English is sent, a reviewer's French survives, links and paragraphs checked, changed numbers flagged; via AI-UI (privacy filter) or OpenRouter (`data_collection: deny`); 4 tests in `scripts/translate/`
+  - [x] [WE] Review gate: a French page builds only when its file says `_translation.reviewed: true` (`src/_plugins/french.js`); menu links and the "Français" switch follow automatically
+  - [x] [WE] First French drafts of all six files, via OpenRouter with `bw:openrouter-aiui-dev` and `deepseek/deepseek-v4.1-flash`; `reviewed: false`, so `dist/fr` stays empty (2026-11-22)
+  - [ ] [MANUALLY] For the AI-UI route: an AI-UI key for this job in `Agents`, as `ffpf-translate-ai-ui` (`sage-startr-cloud-weekly-key` was never stored; OPS-Sage TODO.md:371)
+  - [ ] [MANUALLY] Fix the typos the move turned up, in the YAML (list in the 2026-11-22 handoff), and retire the gala pop-up on `/` (the dinner was 14 November)
+  - [ ] [MANUALLY] `src/get-involved/vdargan@videotron.ca`: a tracked file named after a personal email address; delete it (it stays in git history)
+  - [ ] [EXTERNAL] A fluent reviewer reads each French page and sets `reviewed: true`, including the organisation's name (La Fondation de la Libération de la Pauvreté Inc.) and key terms
+  - [ ] [WE] French donation and dinner pages, once the main pages are up
+  - [ ] [WE] Decap CMS (`/admin`) collections for the copy files, so the officers can edit text without git
 
 ### 27th Annual Dinner, 14 November 2026
 
@@ -208,12 +222,6 @@
   - [ ] Create email templates for campaign phases
   - [ ] Set up newsletter modal email capture
   - [ ] Test double opt-in process
-
-- [ ] [SITE] French Translation Correction (Alexander D. Somma)
-  - [ ] Audit all French pages (/fr/ directories)
-  - [ ] Correct organization name to "La Fondation de la Libération de la Pauvreté Inc."
-  - [ ] Review key term translations for accuracy
-  - [ ] Update donation page in French
 
 - [ ] [WE] **TodoScope alignment** (Alexander, 2026-11-02): this file now follows the TodoScope convention; what remains
   - [x] `.todoscope-exclude.csv`: build output, vendored and legacy code, media folders (Alexander, 2026-11-02)

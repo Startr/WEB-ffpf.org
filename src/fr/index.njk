@@ -1,0 +1,10 @@
+---
+layout: layouts/base.njk
+copyKey: home
+big_image: /wp-content/uploads/2019/09/slider-ffpf_optimized.webp
+eleventyComputed:
+  title: "{{ copy.fr['home'].title }}"
+  description: "{{ copy.fr['home'].description }}"
+---
+{#- The French twin of /: same design, text from src/_data/copy/fr/home.yml. -#}
+{% include "pages/home.njk" %}

@@ -1,0 +1,126 @@
+# Machine-translated draft of en/about.yml (scripts/translate.mjs).
+# Edit the French freely: the next run keeps it unless the English changes.
+# A fluent reviewer reads the page, then sets _translation.reviewed: true
+# and reviewed_by: "Name, date", which publishes it.
+title: NOTRE HISTOIRE
+subtitle: Qui nous sommes
+description: La Fondation de la Libération de la Pauvreté, un organisme à but non lucratif, travaille à briser le cycle de la pauvreté dans les familles au moyen de missions chirurgicales, éducatives et communautaires. Chaque dollar recueilli sert à améliorer la qualité de vie de la population de cette région et à l'aider à devenir autonome, à court, moyen et long terme.
+history:
+  heading: Des débuts modestes
+  period: De 1988 à aujourd'hui
+  body: |
+    Le regretté Dr Tryambkeshwar Dhar Dwivedi, professeur émérite de mathématiques et de statistique à l'Université Concordia à Montréal, au Canada, et son fils, le Dr Shivendra Dhar Dwivedi, ont été les fondateurs visionnaires de la Fondation de la Libération de la Pauvreté. Le travail a commencé en Inde en 1988, et la Fondation a été créée en 1993. Elle est née de l'engagement profond du professeur Dwivedi à répondre aux besoins éducatifs et de soins de santé des communautés mal desservies. Son leadership et sa clairvoyance ont guidé les efforts de la Fondation pour apporter un changement significatif, en commençant par le soutien d'écoles comme Devi Sringar Mati Inter College à Azamgarh, Uttar Pradesh.
+
+    Le collège, qui offre un enseignement de la maternelle (KG) jusqu'au niveau intermédiaire, témoigne de sa vision en offrant des installations de base comme des toilettes fonctionnelles et une pompe à main pour l'eau potable. Bien qu'il manque de ressources modernes comme des ordinateurs, l'accent de la Fondation sur l'amélioration de l'éducation continue de croître, avec des projets en cours visant à améliorer les systèmes de soins de santé locaux.
+
+    Parallèlement à l'éducation, les efforts de la Fondation en matière de soins de santé ont été transformateurs. Nos camps médicaux, chirurgicaux, dentaires et de cataracte, ainsi que nos camps mobiles, ont traité à ce jour plus de 250 000 patients (2026). Cela a été possible grâce à des partenariats avec des organisations telles que l'Eye Foundation of America, le CRHP, GCAM et FFPT. Grâce à son dévouement, l'héritage du Dr Dwivedi continue de briser le cycle de la pauvreté et d'améliorer des vies en répondant aux besoins tant éducatifs que médicaux.
+
+    Malheureusement, en 2008, le professeur T.D. Dwivedi, fondateur de la Fondation, est décédé. À ce moment-là, son fils, le Dr S.D. Dwivedi, a décidé de poursuivre l'impressionnant projet de son père visant à « briser le cycle de la pauvreté » des plus démunis. Comme le Dr S.D. Dwivedi avait immigré au Canada, il n'y avait plus de présence physique dans le village de Barhiya pour poursuivre le travail de la Fondation. En 2009, un partenariat entre la Fondation de la Libération de la Pauvreté et le Comprehensive Rural Health Project a été créé. La Fondation a ensuite étendu ses activités à Jamkhed, une communauté défavorisée de l'État du Maharashtra, en Inde.
+vision:
+  heading: Notre vision
+  body: |
+    La Fondation de la Libération de la Pauvreté envisage un avenir où son impact s'étendra à toute l'Inde, évoluant de ses camps chirurgicaux aigus vers la résolution des défis pressants de la malnutrition et de la santé mentale. En s'étendant à l'échelle nationale, la Fondation vise à créer un modèle de soins de santé holistique, répondant à la fois aux besoins chirurgicaux urgents et au bien-être à long terme grâce à des partenariats stratégiques avec des organisations comme le Comprehensive Rural Health Project et la Freedom from Poverty Foundation Trust. Ensemble, nous cherchons à bâtir une Inde plus saine et plus résiliente, où chaque communauté a accès à des soins et à un soutien transformateurs.
+values:
+  heading: Nos valeurs
+  items:
+    - label: DIGNITÉ
+      text: Nous nous engageons à ce que ces familles gagnent le respect et développent un sentiment de fierté et de réussite.
+    - label: PASSION
+      text: Nous croyons fermement au respect des droits de la personne et travaillons avec dévouement et ouverture.
+    - label: INDÉPENDANCE
+      text: Nous travaillons à ce que ces personnes défavorisées acquièrent une indépendance totale.
+    - label: ÉGALITÉ
+      text: Assurons-nous que ces personnes soient traitées sur un pied d'égalité, sans égard à leur genre, leur âge, leur religion ou leur statut social.
+partnerships:
+  heading: Nos partenariats
+  partners:
+    - body: |
+        Depuis 2009, la Fondation de la Libération de la Pauvreté travaille en partenariat avec le CRHP (Comprehensive Rural Health Project) à Jamkhed, une fondation qui aide les plus démunis depuis plus de 45 ans. Ce partenariat assure une présence physique permanente dans la communauté de Jamkhed pour la continuité des soins et un suivi plus facile pour la communauté. Les deux organisations partagent la mission de briser le cycle de la pauvreté en offrant l'accès à des soins de santé et en favorisant l'autonomie.
+      media:
+        - caption: Le Comprehensive Rural Health Project à Jamkhed
+        - caption: Ravi Arole, directeur du CRHP
+        - caption: Julia Hospital
+    - body: |
+        Depuis 2019, le Freedom From Poverty Trust a un impact significatif à Lucknow grâce à des initiatives comme la distribution de trousses COVID-19, la distribution de nourriture et les campagnes de distribution de couvertures pour les personnes défavorisées. Cet engagement continu assure une présence constante dans la communauté, répondant aux besoins immédiats tout en renforçant la résilience. Avec la vision d'étendre ses efforts à la sensibilisation et au soutien en santé mentale, l'organisation demeure déterminée à briser le cycle de la pauvreté en fournissant des ressources essentielles et en promouvant le bien-être général.
+      media:
+        - caption: Distribution de nourriture
+        - caption: Distribution d'affiches
+        - caption: Distribution de couvertures
+  more:
+    - heading: Mission Old Brewery
+      body: |
+        Depuis septembre 2025, la Fondation de la Libération de la Pauvreté s'est associée à la Mission Old Brewery de Montréal pour aider à nourrir les personnes dans le besoin, en fournissant jusqu'à 1 000 repas par mois. Nous offrons également des soins de santé : nos médecins et infirmières bénévoles soignent des personnes en situation d'itinérance.
+    - heading: Generations Foundation
+      body: |
+        Depuis septembre 2026, nous avons établi un partenariat avec la Generations Foundation pour aider à fournir un petit-déjeuner sain aux enfants qui arrivent à l'école affamés le matin.
+board:
+  heading: Conseil d'administration
+  intro: La Fondation de la Libération de la Pauvreté a mis sur pied un conseil d'administration composé de professionnels bénévoles qui partagent la même passion, celle d'aider les plus démunis.
+  members:
+    - role: Président
+      job: Anesthésiologiste, Santa Cabrini Hospital
+    - role: Vice-président et secrétaire
+      job: Consultant principal, redressement d'entreprises
+    - role: Trésorier
+      job: CPA, CA, directeur, recouvrement de la taxe de vente
+    - role: Administrateur
+      job: Professeur de mathématiques et de statistique à l'Université Concordia
+    - role: Administrateur
+      job: Entrepreneur
+    - role: Administrateur
+      job: Entrepreneur
+    - role: Administrateur
+      job: Consultant, solutions créatives et éducation
+_translation:
+  from: en
+  via: openrouter
+  model: deepseek/deepseek-v4.1-flash
+  date: '2026-11-22'
+  reviewed: false
+  source_hashes:
+    title: be832cc455c7
+    subtitle: 10a516acef81
+    description: 2e517ff25b69
+    history.heading: e5235e09f57c
+    history.period: 9c8d515da789
+    history.body: e3073f7608b5
+    vision.heading: cd4903482cc7
+    vision.body: d26f4d04ebf2
+    values.heading: acfa6fccd15b
+    values.items.0.label: 817f04f691fb
+    values.items.0.text: ab8a9dd8b4ab
+    values.items.1.label: 475bc0f8e2a1
+    values.items.1.text: b5efd663cdc0
+    values.items.2.label: f0a5e9edf818
+    values.items.2.text: 65a4862b6974
+    values.items.3.label: 12bddee4de77
+    values.items.3.text: 0fe02eebdf31
+    partnerships.heading: 3cc784abf1d6
+    partnerships.partners.0.body: 2c083cf100a5
+    partnerships.partners.0.media.0.caption: 51a29d1b391a
+    partnerships.partners.0.media.1.caption: e8939c8ccfd2
+    partnerships.partners.0.media.2.caption: 87f5dc72baf8
+    partnerships.partners.1.body: c3506b67e912
+    partnerships.partners.1.media.0.caption: 0a5bbb1093ad
+    partnerships.partners.1.media.1.caption: 23e591b7895b
+    partnerships.partners.1.media.2.caption: 87648c857c1f
+    partnerships.more.0.heading: 6078db2e0338
+    partnerships.more.0.body: 8c42c41e5d0b
+    partnerships.more.1.heading: 60a09c7b1a04
+    partnerships.more.1.body: 49416d5f42a1
+    board.heading: 407571eb424d
+    board.intro: 0c2b8cdc8a8e
+    board.members.0.role: f51c35b516d9
+    board.members.0.job: e3ef1dac15c9
+    board.members.1.role: 0b55dfd0d081
+    board.members.1.job: 92e2fc97b9c6
+    board.members.2.role: 90f3a773feb4
+    board.members.2.job: 5c75e80ca1e7
+    board.members.3.role: c149bc14e45c
+    board.members.3.job: 4595092654a7
+    board.members.4.role: c149bc14e45c
+    board.members.4.job: a3f05d91d1c6
+    board.members.5.role: c149bc14e45c
+    board.members.5.job: a3f05d91d1c6
+    board.members.6.role: c149bc14e45c
+    board.members.6.job: 4d737a72e57c

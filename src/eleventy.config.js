@@ -1,4 +1,5 @@
 const sectionizePlugin = require("./_plugins/eleventy-plugin-sectionize");
+const markdownIt = require("markdown-it");
 
 module.exports = function (eleventyConfig) {
 	// Copy the contents of the `public` folder to wp-content to emulate WordPress behavior. 
@@ -7,6 +8,13 @@ module.exports = function (eleventyConfig) {
 	});
 	eleventyConfig.addPassthroughCopy("**/*.{png,jpg,jpeg,gif,svg,webp}");
 	eleventyConfig.addPlugin(sectionizePlugin);
+	// Page copy in src/_data/copy/ is Markdown: `{{ text | md | safe }}`.
+	const md = markdownIt({ html: true });
+	eleventyConfig.addFilter("md", text => md.render(text || ""));
+	// Links follow the reader's language once a French twin is published.
+	const french = require("./_plugins/french");
+	eleventyConfig.addFilter("twin", french.twin);
+	eleventyConfig.addNunjucksGlobal("twinOf", french.twinOf);
 	eleventyConfig.addTemplateFormats("md");
 	// Video passthrough
 	eleventyConfig.addPassthroughCopy("**/*.{mp4,webm}");

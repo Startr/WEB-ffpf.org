@@ -1,0 +1,69 @@
+{#- The camps page's design, shared by every language. The text and photos are
+    in src/_data/copy/<lang>/mission.yml; the page sets `lang`. -#}
+{%- set c = copy[lang].mission -%}
+{%- set justify = '<p style="text-align: justify;">' -%}
+{#- The camp blocks were laid out by hand and differ a little, so a camp's id
+    picks its layout. By default its photos sit on the left; a camp in
+    `photoRight` has its text first and its photos, if any, on the right; a
+    camp in `gap` ends its text with an empty paragraph, a line of space. -#}
+{%- set photoRight = ["camps-2024", "camps-2023"] -%}
+{%- set gap = ["camps-2025", "camps-2024"] -%}
+{#- The year cards' shades, top to bottom; any later card takes the last. -#}
+{%- set shades = ["background-color: light gray;", "", "background-color:rgb(176, 175, 175);", "background-color:rgb(187, 186, 186);"] -%}
+<div>
+   <h2 class="line" style="--c:red;" id="past"> {{ c.camps.heading }} </h2>
+{%- for camp in c.camps.items %}
+{%- if camp.id in photoRight %}
+   <div style="--d-sm:flex;">
+      <div style="flex:{{ 1 if camp.photos else 2 }};flex-direction:column;--jc:center;--d:flex;">
+         <h4 style="--c:red;--translatex-hvr:20px;" id="{{ camp.id }}"> {{ camp.heading }}</h4>
+         {{ camp.body | md | replace("<p>", justify) | safe }}
+         {%- if camp.id in gap %}
+         <p></p>
+         {%- endif %}
+      </div>
+      {%- if camp.photos %}
+      <div style="flex:1;--d:flex;--jc:center;">
+         {%- for photo in camp.photos %}
+         <img src="{{ photo.src }}"{% if photo.alt %} alt="{{ photo.alt }}"{% endif %} style="--w:100%;padding:4%;">
+         {%- endfor %}
+      </div>
+      {%- endif %}
+   </div>
+{%- else %}
+   <div style="--d:flex;">
+      <div style="flex:3;--d:flex;--fd:column;--jc:center;">
+         {%- for photo in camp.photos %}
+         <img src="{{ photo.src }}"{% if photo.alt %} alt="{{ photo.alt }}"{% endif %} style="padding:4%;">
+         {%- endfor %}
+      </div>
+      <div style="flex:5;flex-direction:column;--jc:center;--d:flex;padding:4%;">
+         <h4 style="--c:red;--translatex-hvr:20px;" id="{{ camp.id }}"> {{ camp.heading }}</h4>
+         {{ camp.body | md | replace("<p>", justify) | safe }}
+         {%- if camp.id in gap %}
+         <p></p>
+         {%- endif %}
+      </div>
+   </div>
+{%- endif %}
+{%- if loop.first %}
+</div>
+{%- else %}
+   <hr>
+{%- endif %}
+{%- endfor %}
+   <div style="--d:grid; --gtc-sm:repeat(auto-fit, minmax(500px, 1.5fr)); gap:1em; font-family: 'Abel', Helvetica, Arial;">
+  {%- for card in c.years %}
+  {%- set shade = shades[loop.index0] if loop.index0 < shades.length else shades | last %}
+  <div class="cell" style="--shadow:6;--levitate-hvr:5;{{ shade }}">
+    <p style="text-align:center;--c:white;"> {{ card.year }} </p>
+    <p style="text-align:justify;--c: white;font-size:large"> {{ card.text }}</p>
+  </div>
+  {%- endfor %}
+</div>
+<br>
+   <div>
+   <h3 class="line" style="--c:red;" > {{ c.thanks.heading }} </h3>
+   <h4 style="--c:gray;--ta:center;"> <i>{{ c.thanks.quote }}</i></h4>
+      <br>
+   </div>

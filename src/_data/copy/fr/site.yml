@@ -1,0 +1,74 @@
+# Machine-translated draft of en/site.yml (scripts/translate.mjs).
+# Edit the French freely: the next run keeps it unless the English changes.
+# A fluent reviewer reads the page, then sets _translation.reviewed: true
+# and reviewed_by: "Name, date", which publishes it.
+skip: Aller au contenu principal
+logo_alt: Fondation de la Libération de la Pauvreté
+menu:
+  - label: À propos de nous
+    items:
+      - label: Des débuts modestes
+      - label: Notre vision
+      - label: Nos valeurs
+      - label: Nos partenariats
+      - label: Conseil d'administration
+  - label: Camps passés
+    items:
+      - label: Camps 2025
+      - label: Camps 2024
+      - label: Camp 2023
+      - label: Camp 2020
+  - label: S'impliquer
+    items:
+      - label: Comment s'inscrire ?
+      - label: Collecte de fonds
+      - label: Faire un don
+      - label: Commandite
+buttons:
+  - label: Bénévolat
+  - label: Faire un don
+footer:
+  links:
+    - label: Contactez-nous
+    - label: Suivez-nous sur Facebook
+    - label: Suivez-nous sur Instagram
+    - label: Faire un don
+  org: Fondation de la Libération de la Pauvreté
+  address: 1333, avenue Stravinski, Brossard, QC J4X 2C5
+  cra_label: 'N° d''enregistrement de l''ARC :'
+  copyright: Droit d'auteur © Fondation de la Libération de la Pauvreté
+_translation:
+  from: en
+  via: openrouter
+  model: deepseek/deepseek-v4.1-flash
+  date: '2026-11-22'
+  reviewed: false
+  source_hashes:
+    skip: c887f134c26e
+    logo_alt: 7bd35e4c08f9
+    menu.0.label: 5d8c71abc527
+    menu.0.items.0.label: e5235e09f57c
+    menu.0.items.1.label: cd4903482cc7
+    menu.0.items.2.label: acfa6fccd15b
+    menu.0.items.3.label: 3cc784abf1d6
+    menu.0.items.4.label: cab42bb8fa68
+    menu.1.label: 4b1b01ae52b8
+    menu.1.items.0.label: 3f7861e0542f
+    menu.1.items.1.label: 7e5df570de91
+    menu.1.items.2.label: bb550fa97b73
+    menu.1.items.3.label: 2c9d3002b196
+    menu.2.label: 4dd77d3ae0c4
+    menu.2.items.0.label: b69423c050e7
+    menu.2.items.1.label: 31f3c84ef050
+    menu.2.items.2.label: 0e06e764b64f
+    menu.2.items.3.label: aeef30c567b6
+    buttons.0.label: ef4683c3dc77
+    buttons.1.label: c91ee0f2799d
+    footer.links.0.label: 98b67063cf8e
+    footer.links.1.label: 6d26cb869aee
+    footer.links.2.label: 18e0dcb1ec1a
+    footer.links.3.label: c91ee0f2799d
+    footer.org: 7bd35e4c08f9
+    footer.address: 1131623908ae
+    footer.cra_label: 9e1bd2c29049
+    footer.copyright: eaf6bd0b6407

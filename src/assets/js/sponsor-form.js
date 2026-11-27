@@ -1,4 +1,4 @@
-// The sponsor sign-up form on /sponsors/ and /fr/commanditaires/: checks the
+// The sponsor sign-up form on /sponsors/ (and a French twin, if one returns): checks the
 // files, sends the form to FFPF's PocketBase with upload progress, then shows
 // the thank-you and the tier's Square link. Strings come from data-msg-* on
 // the form, so one script serves both languages. Spam guards as on sage.is's

@@ -7,8 +7,13 @@
 {% set pageUrl = (metadata.url | replace(r/\/$/, "")) + page.url %}
 <link href="{{ pageUrl }}" rel="canonical" />
 
-<meta content="en_US" property="og:locale" />
-<meta content="fr_CA" property="og:locale:alternate" />
+<meta content="{{ 'fr_CA' if lang == 'fr' else 'en_US' }}" property="og:locale" />
+{%- set otherLang = "en" if lang == "fr" else "fr" %}
+{%- set otherUrl = twinOf(page.url, otherLang) %}
+{%- if otherUrl %}
+<meta content="{{ 'en_US' if otherLang == 'en' else 'fr_CA' }}" property="og:locale:alternate" />
+<link rel="alternate" hreflang="{{ otherLang }}" href="{{ (metadata.url | replace(r/\/$/, '')) + otherUrl }}" />
+{%- endif %}
 <meta content="website" property="og:type" />
 
 <meta content="{{ title | default(metadata.title) }}" property="og:title" />

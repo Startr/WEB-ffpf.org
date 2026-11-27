@@ -1,0 +1,149 @@
+# Machine-translated draft of en/get-involved.yml (scripts/translate.mjs).
+# Edit the French freely: the next run keeps it unless the English changes.
+# A fluent reviewer reads the page, then sets _translation.reviewed: true
+# and reviewed_by: "Name, date", which publishes it.
+title: IMPLIQUEZ-VOUS
+subtitle: Nous avons besoin de vous
+description: La Fondation de la Libération de la Pauvreté, un organisme sans but lucratif, travaille à briser le cycle de la pauvreté dans les familles au moyen de missions chirurgicales, éducatives et communautaires. Chaque dollar amassé sert à améliorer la qualité de vie de la population de cette région et à l’aider à devenir autonome, à court, moyen et long terme.
+donation:
+  heading: Faites une différence
+  body: |
+    Parfois, il est difficile de savoir par où commencer lorsqu’on veut aider. Vous ne pouvez peut-être pas vous joindre à nous lors de nos événements, mais cela ne signifie pas que vous ne pouvez pas avoir d’impact. Un simple don peut apporter soulagement et espoir à ceux qui en ont besoin, en leur montrant qu’ils ne sont pas seuls.
+
+    Chaque contribution, petite ou grande, sert directement à acheter des médicaments essentiels et des fournitures médicales. Ces ressources sauvent des vies, soulagent les souffrances et donnent aux personnes vulnérables une chance d’avoir un avenir meilleur. Votre générosité peut faire toute la différence. **Tout commence avec vous.**
+  button:
+    label: Faire un don
+volunteer:
+  heading: DEVENEZ BÉNÉVOLE
+  subheading: NOUS AVONS BESOIN DE VOUS
+  body: |
+    C’est grâce à nos nombreux bénévoles que nous pouvons faire une différence. Notre équipe est composée d’un large éventail de travailleurs humanitaires :
+
+    - Infirmières et infirmiers
+    - Ergothérapeutes
+    - Médecins
+    - Comptables
+    - Étudiants et bien d’autres.
+
+    Tous ont en commun la détermination de faire une différence significative dans la vie quotidienne des moins fortunés et de les aider à bâtir un avenir meilleur.
+
+    Ces personnes se consacrent avec humanisme, générosité et empathie afin que les familles de cette région puissent aspirer à une vie meilleure.
+  join:
+    text: "Vous souhaitez vous joindre à notre équipe\_?"
+    label: Contactez-nous dès maintenant.
+  email:
+    label: "Adresse courriel\_:"
+  photos:
+    - alt: les visages joyeux des patients de la FFPF et de l’équipe médicale
+    - alt: infirmières et médecins de la FFPF
+  questions:
+    - heading: "QUI PEUT POSTULER\_?"
+      body: |
+        Les étudiants comme les professionnels sont toujours les bienvenus pour travailler avec nous. Les personnes ayant de l’expérience en soins de santé et en activités humanitaires, ainsi qu’une expérience connexe auprès d’ONG, seront privilégiées.
+    - heading: "QUELS SONT LES AVANTAGES\_?"
+      body: |
+        Les bénévoles qui participent à nos activités recevront des lettres d’expérience et des recommandations pertinentes et pourront prendre part aux traitements qui changent la vie de quelqu’un.
+apply:
+  heading: "COMMENT POSTULER\_?"
+  steps:
+    - label: ÉTAPE 1
+      heading: CONTACTEZ-NOUS
+      text: Écrivez-nous si vous souhaitez faire partie de ce grand travail humanitaire.
+    - label: ÉTAPE 2
+      heading: DISCUSSION TÉLÉPHONIQUE
+      text: Pour apprendre à vous connaître, nous aurons une première discussion téléphonique afin de comprendre votre motivation et vos expériences pertinentes.
+    - label: ÉTAPE 3
+      heading: DISCUSSION EN PERSONNE
+      text: Après la discussion téléphonique, nous vous inviterons à prendre un café ou un thé pour discuter des occasions qui s’offrent actuellement à nous ou qui pourraient se présenter à l’avenir.
+    - label: ÉTAPE 4
+      heading: COMMENCEZ LE TRAVAIL
+      text: "Bienvenue dans notre équipe\_! Aidez-nous à aider les autres."
+fundraising:
+  heading: COLLECTE DE FONDS
+  subheading: Souper-bénéfice - Fondation de la Libération de la Pauvreté
+  when: Chaque novembre - 7985, boul. Maurice-Duplessis, Montréal
+  details:
+    heading: DÉTAILS
+    body: |
+      Joignez-vous à nous pour une soirée inspirante consacrée à transformer des vies partout en Inde. Découvrez des personnes passionnées et compatissantes qui s’engagent à bâtir un avenir meilleur pour les communautés défavorisées, à commencer par Jamkhed, et qui étendent maintenant leur mission à l’ensemble de l’Inde. Ensemble, nous bâtissons un mouvement pour briser le cycle de la pauvreté et offrir des occasions de changer de vie à ceux qui en ont le plus besoin.
+    photos:
+      - alt: Mère et jeune patient
+    more: "Ce souper-bénéfice est bien plus qu’un simple événement : c’est une célébration de la culture, de l’espoir et de l’impact collectif. Laissez-vous tenter par une cuisine régionale authentique, profitez d’un bar ouvert et dansez jusqu’au bout de la nuit au rythme entraînant de notre DJ. Chaque contribution faite au cours de cette soirée financera directement de futures initiatives, des missions chirurgicales à l’autonomisation des familles grâce à des outils leur permettant de réécrire leur histoire. Votre soutien a le pouvoir de susciter le changement, et nous avons hâte de partager avec vous ce parcours incroyable\_!\n"
+  tickets:
+    heading: "POUR ACHETER DES BILLETS\_:"
+    email:
+      label: "Courriel\_:"
+    cost:
+      label: "Coût\_:"
+      prices:
+        - "150\_$ par personne"
+        - "1\_500\_$ pour 10 personnes"
+    button:
+      label: Faire un don
+sponsorship:
+  heading: Commandite
+  subheading: Commanditez un camp au nom de vos proches
+  note: "**27e souper annuel, 14 novembre 2026\_:** les entreprises peuvent [devenir commanditaire or ou argent]({href})\_; les inscriptions se terminent le {deadline}.\n"
+  camps:
+    - heading: Commanditez un camp chirurgical
+      note: Votre demande de commandite sera dirigée vers notre portail de dons pour un soutien immédiat.
+    - heading: Commanditez un camp dentaire
+      note: Votre demande de commandite sera dirigée vers notre portail de dons pour un soutien immédiat.
+_translation:
+  from: en
+  via: openrouter
+  model: deepseek/deepseek-v4.1-flash
+  date: '2026-11-22'
+  reviewed: false
+  source_hashes:
+    title: ea529660d3e6
+    subtitle: 14d1da07e6b9
+    description: 2e517ff25b69
+    donation.heading: 359ae02c12a6
+    donation.body: 85d26e243316
+    donation.button.label: d04a422f88b4
+    volunteer.heading: 43aa429067b4
+    volunteer.subheading: ef86838325a1
+    volunteer.body: de7de68daaed
+    volunteer.join.text: 9cd0e86fc1ef
+    volunteer.join.label: 32f3b521b8db
+    volunteer.email.label: 1b00d2ac8cb2
+    volunteer.photos.0.alt: e9ae9ccc9974
+    volunteer.photos.1.alt: 128b0a699002
+    volunteer.questions.0.heading: 567a3d68bf38
+    volunteer.questions.0.body: 4133abbc37f5
+    volunteer.questions.1.heading: ace84fd16991
+    volunteer.questions.1.body: 05fe764718f1
+    apply.heading: f692e8809cf3
+    apply.steps.0.label: 7f9b9f963a5c
+    apply.steps.0.heading: 2477c54e2498
+    apply.steps.0.text: 26d89f9951af
+    apply.steps.1.label: 838b234a0364
+    apply.steps.1.heading: 030b41d1e21a
+    apply.steps.1.text: a17d0e84c638
+    apply.steps.2.label: 5db6c4581225
+    apply.steps.2.heading: 86cb8e1d3c99
+    apply.steps.2.text: a1883ea46c63
+    apply.steps.3.label: 8422f56b5ecd
+    apply.steps.3.heading: 0e48a1d72bb2
+    apply.steps.3.text: 8e7b6242b054
+    fundraising.heading: 6a0e1934e01f
+    fundraising.subheading: 034970c78e06
+    fundraising.when: 36eb359bee74
+    fundraising.details.heading: 14fdc0f6c77f
+    fundraising.details.body: 6ba13a2a2d15
+    fundraising.details.photos.0.alt: 65cbc1a325d5
+    fundraising.details.more: ba42f807139f
+    fundraising.tickets.heading: 12bef1524ce1
+    fundraising.tickets.email.label: 17507dcf8457
+    fundraising.tickets.cost.label: 97c94efff014
+    fundraising.tickets.cost.prices.0: 094f5acdfda0
+    fundraising.tickets.cost.prices.1: 85543fc3785b
+    fundraising.tickets.button.label: d04a422f88b4
+    sponsorship.heading: aeef30c567b6
+    sponsorship.subheading: 8a294f22c1a0
+    sponsorship.note: 93a67d9c0d88
+    sponsorship.camps.0.heading: 1d02ab4fdda9
+    sponsorship.camps.0.note: bb47a79dcef7
+    sponsorship.camps.1.heading: 728019eeebf3
+    sponsorship.camps.1.note: bb47a79dcef7

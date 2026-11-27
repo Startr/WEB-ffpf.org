@@ -30,6 +30,8 @@ Netlify site `ffpf` serves `dist/` behind Cloudflare; the live site matches `mas
 
 Decap CMS at `/admin` commits straight to `master`, so pull before editing; `develop` has not moved since 2025-06-28.
 English sits at the root, French under `/fr/`.
+Page text and photos live in `src/_data/copy/<lang>/<page>.yml` (Markdown for prose) and the design in `src/_includes/pages/<page>.njk`, shared by both languages; edit text in the YAML, never in the template.
+French files hold only translated strings and come from `npm run translate -- <page>` under `sage-secret` (usage at the top of `scripts/translate.mjs`); a French page publishes only when its file says `_translation.reviewed: true`, set by a fluent reviewer (`src/_plugins/french.js`).
 `/drafts/` holds design drafts for internal review: unlisted (noindex meta and `src/_headers`), generated from `docs/design-drafts/` by `node docs/design-drafts/build.mjs`; never link to it, and keep it to content already public.
 Keep the `/wp-content/` URLs from the WordPress import: old links and `og:image` use them. `src/src/`, a 2024 copy of the old WordPress site, is out of the build.
 `/donate` reaches CanadaHelps through a Cloudflare 302 on `/donate/`; `src/donate/index.html` (a meta refresh) shadows `src/_redirects`. Matomo on `visitas.startr.cloud` (site 7) counts visits.

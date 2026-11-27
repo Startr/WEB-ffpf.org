@@ -1,0 +1,10 @@
+---
+layout: layouts/base.njk
+lang: en
+big_image: /wp-content/uploads/2019/09/slider-ffpf_optimized.webp
+eleventyComputed:
+  title: "{{ copy[lang].home.title }}"
+  description: "{{ copy[lang].home.description }}"
+---
+{#- Text and photos: src/_data/copy/en/home.yml. Design: src/_includes/pages/home.njk. -#}
+{% include "pages/home.njk" %}

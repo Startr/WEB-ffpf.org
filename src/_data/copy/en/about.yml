@@ -1,0 +1,115 @@
+# /about-us/: the page's text and photos. The design is src/_includes/pages/about.njk.
+# Text fields take Markdown: a blank line starts a new paragraph.
+# After an edit, run `npm run translate -- about` to refresh the French draft.
+
+title: OUR STORY
+subtitle: Who We Are
+description: The Freedom from Poverty Foundation non-profit foundation works to break the cycle of poverty in families through surgical, educational and community-based missions. Each dollar raised is used to improve the quality of life of the population in this region and to help them become independent, in the short, medium and long term.
+
+history:
+  heading: Humble Beginning
+  period: 1988 to Today
+  photos:
+    - src: /public/uploads/webp/aboutus1.webp
+    - src: /public/uploads/webp/aboutus2.webp
+    - src: /public/uploads/webp/aboutus3.webp
+  body: |
+    The late Dr. Tryambkeshwar Dhar Dwivedi, an emeritus professor of Mathematics and Statistics at Concordia University in Montreal, Canada, and his son, Dr. Shivendra Dhar Dwivedi, were the visionary founders of the Freedom From Poverty Foundation. The work began in India in 1988, and the Foundation was established in 1993. It was born from Professor Dwivedi’s deep commitment to addressing the educational and healthcare needs of underserved communities. His leadership and foresight have guided the Foundation’s efforts to bring about meaningful change, starting with the support of schools like Devi Sringar Mati Inter College in Azamgarh, Uttar Pradesh.
+
+    The college, offering education from grades KG to Intermediate, stands as a testament to his vision, providing basic facilities like functional toilets and a hand pump for drinking water. Though lacking modern resources such as computers, the Foundation’s focus on improving education continues to grow, with ongoing projects aimed at enhancing local healthcare systems.
+
+    Alongside education, the Foundation’s efforts in healthcare have been transformative. Our medical, surgical, dental and cataract camps, along with our mobile camps, have to date treated over 250,000 patients (2026). This has been possible through partnerships with organizations such as the Eye Foundation of America, CRHP, GCAM and FFPT. Through his dedication, Dr. Dwivedi's legacy continues to break the cycle of poverty and improve lives by addressing both educational and medical needs.
+
+    Sadly in 2008, Professor T.D. Dwivedi, the Foundation’s founder passed away. At this time, his son, Dr. S.D. Dwivedi decided to continue his father’s impressive project of “breaking the cycle of poverty” of the most disadvantaged. As Dr. S.D. Dwivedi had immigrated to Canada, there was no longer a physical presence in the village of Barhiya to continue the Foundation’s work. In 2009, a partnership between the Freedom from Poverty Foundation and the Comprehensive Rural Health Project was created. The Foundation then expanded its activities to Jamkhed, a disadvantaged community in the state of Maharashtra, India.
+
+vision:
+  heading: Our Vision
+  photo:
+    src: /public/uploads/webp/vision.webp
+  body: |
+    The Freedom from Poverty Foundation envisions a future where its impact stretches across India, evolving from its foundation in acute surgical camps to addressing the pressing challenges of malnutrition and mental health. By expanding nationwide, the Foundation aims to create a holistic healthcare model, tackling both urgent surgical needs and long-term wellness through strategic partnerships with organizations like the Comprehensive Rural Health Project and the Freedom from Poverty Foundation Trust. Together, we seek to build a healthier, more resilient India, where every community has access to transformative care and support.
+
+values:
+  heading: Our Values
+  items:
+    - icon: fa-user-tie
+      label: DIGNITY
+      text: We are committed to having these families gain respect and develop a sense of pride and success.
+    - icon: fa-heart
+      label: PASSION
+      text: We strongly believe in respect for human rights and work with dedication and openness.
+    - icon: fa-unlock
+      label: INDEPENDENCE
+      text: We strive to ensure that these underprivileged people develop total independence.
+    - icon: fa-balance-scale
+      label: EQUALITY
+      text: Let us ensure that these people are treated equally, regardless of their gender, age, religion or social status.
+
+partnerships:
+  heading: Our Partnerships
+  partners:
+    - logo:
+        src: /wp-content/uploads/2018/11/crhp-300x106.webp
+        href: http://jamkhed.org
+      body: |
+        Since 2009, the Freedom From Poverty Foundation has been working in partnership with the CRHP (Comprehensive Rural Health Project) in Jamkhed, a foundation that has been helping the most disadvantaged for over 45 years. This partnership ensures a permanent physical presence in the community of Jamkhed for the continuity of care and easier follow-up for the community. Both organisations share the mission of breaking the cycle of poverty by providing access to health care and fostering independence.
+      media:
+        - video: https://www.youtube.com/embed/OSj3uFdXluY?origin=https://plyr.io&iv_load_policy=3&modestbranding=1&playsinline=1&showinfo=0&rel=0&enablejsapi=1
+          caption: The Comprehensive Rural Health Project in Jamkhed
+        - src: /wp-content/uploads/2018/10/RaviArole-Director.webp
+          caption: Director CRHP Ravi Arole
+        - src: /wp-content/uploads/2018/10/Julia-Hospital-1.webp
+          caption: Julia Hospital
+    - logo:
+        src: /public/uploads/webp/ffptl.webp
+      body: |
+        Since 2019, the Freedom From Poverty Trust has been making a meaningful impact in Lucknow through initiatives such as COVID-19 kit distribution, Food Distribution, and Blanket Drives for the underprivileged. This ongoing commitment ensures a steadfast presence in the community, addressing immediate needs while fostering resilience. With a vision to expand its efforts toward mental health awareness and support, the organization remains dedicated to breaking the cycle of poverty by providing essential resources and promoting overall well-being.
+      media:
+        - src: /public/uploads/webp/FFPT1.webp
+          caption: Food Distribution
+        - src: /public/uploads/webp/FFPT2.webp
+          caption: Poster Distribution
+        - src: /public/uploads/webp/FFPT3.webp
+          caption: Blanket Distribution
+  # Partners named in text only, for now; a page and logo for each to follow.
+  more:
+    - heading: Old Brewery Mission
+      body: |
+        Since September 2025, the Freedom From Poverty Foundation has partnered with Montreal’s Old Brewery Mission to help feed people in need, providing up to 1,000 meals a month. We also provide health care: our volunteer doctors and nurses treat people experiencing homelessness.
+    - heading: Generations Foundation
+      body: |
+        Since September 2026, we have partnered with the Generations Foundation to help provide a healthy breakfast to children who come to school hungry in the morning.
+
+board:
+  heading: Board of Directors
+  intro: The Freedom from Poverty Foundation has established a board of directors of volunteer professionals who share the same passion, that of helping the most disadvantaged.
+  # `name` is never translated; its two items are the two lines on the card.
+  members:
+    - name: [DR. SHIVENDRA, DWIVEDI]
+      photo: /wp-content/uploads/2018/10/ShivendraDwivedi.webp
+      role: President
+      job: Anesthesiologist, Santa Cabrini Hospital
+    - name: [MR. VINOD, DARGAN]
+      photo: /wp-content/uploads/2018/10/VinodDargan.webp
+      role: Vice President & Secretary
+      job: Senior Consultant, Corporate Turnaround
+    - name: [SANDEEP, SAREEN]
+      photo: /public/uploads/2024/Sandeep_Sareen-150x150.jpg
+      role: Treasurer
+      job: CPA, CA, Director, Sales Tax Recovery
+    - name: [DR. YOGENDRA, CHAUBEY]
+      photo: /wp-content/uploads/2018/10/YogendraPChaubey.webp
+      role: Director
+      job: Professor of Mathematics and Statistics at Concordia University
+    - name: [DR. RAJESH, KUMAR TYAGI]
+      photo: /wp-content/uploads/2018/10/RKT-216x216.webp
+      role: Director
+      job: Entrepreneur
+    - name: [KUMARESAN, MUTHUKRISHNAN]
+      photo: /wp-content/uploads/2018/10/FFPF-Kumaresan.webp
+      role: Director
+      job: Entrepreneur
+    - name: [ALEXANDER D., SOMMA]
+      photo: /about-us/Alex_Headshot.jpeg
+      role: Director
+      job: Consultant, Creative Solutions and Education

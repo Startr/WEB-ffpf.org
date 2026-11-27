@@ -1,58 +1,25 @@
----
-layout: layouts/base.njk
-eleventyNavigation:
-key: Home
-order: 1
-numberOfLatestPostsToShow: 3
-title: The Freedom from Poverty Foundation
-big_image: /wp-content/uploads/2019/09/slider-ffpf_optimized.webp
----
-
+{#- The home page's design, shared by every language. The text and photos are
+    in src/_data/copy/<lang>/home.yml; the page sets `lang`. -#}
+{%- set c = copy[lang].home -%}
 <article style="--d-sm: flex; --ai:center; flex-direction: column;">
   <h2 style="font-size: 35px; --c: var(--primary); --p: 0.6em">
-    Breaking The Poverty Cycle Of The Most Disadvantaged
+    {{ c.intro.heading }}
   </h2>
 
   <div>
-    <p style="--p: 0.6em">We Transform Lives Through Access to Education and Healthcare</p>
+    <p style="--p: 0.6em">{{ c.intro.tagline }}</p>
 
 
-    <p style="text-align: justify;">
-      The Freedom from Poverty Foundation is a non-profit organization
-      committed to breaking the cycle of poverty. Through medical, educational,
-      and community-based initiatives, we empower families to create
-      opportunities for sustainable growth and independence.
-    </p>
-
-    <p style="text-align: justify;">
-      Every dollar you contribute directly impacts communities,
-      improving quality of life and helping people achieve long-term
-      resilience and self-reliance.
-    </p>
-    <p style="text-align: justify;">
-      Our mission is powered by a global network of dedicated volunteers,
-      including doctors, nurses, occupational therapists, public health professionals,
-      accountants, students, and experts from diverse fields. These passionate individuals
-      generously share their time and skills to help us realize our vision of
-      <b>“breaking the cycle of poverty for the most disadvantaged.”</b>
-    </p>
+    <div style="text-align: justify;">
+      {{ c.intro.body | md | safe }}
+    </div>
     <videos-block style="--d: flex; --jc: center; --ai: center; --fw:wrap; --m: 1em 0; gap:0.6em">
-      <iframe style="--br:1rem; --shadow:8" width="560" height="315" src="https://www.youtube.com/embed/Hi8ovRWdaOY"
-        title="YouTube video player" frameborder="0"
+      {%- for item in c.videos.items %}
+      <iframe style="--br:1rem; --shadow:8" width="560" height="315" src="{{ item.video }}"
+        title="{{ c.videos.title }}" frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <iframe style="--br:1rem; --shadow:8" width="560" height="315" src="https://www.youtube.com/embed/A27rvYR7Hhw"
-        title="YouTube video player" frameborder="-0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <iframe style="--br:1rem; --shadow:8" width="560" height="315" src="https://www.youtube.com/embed/uJoRZuKY3xE"
-        title="YouTube video player" frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <iframe style="--br:1rem; --shadow:8" width="560" height="315" src="https://www.youtube.com/embed/gFpUSJaBuTY"
-        title="YouTube video player" frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      {%- endfor %}
   </div>
 </article>
 
@@ -67,8 +34,8 @@ big_image: /wp-content/uploads/2019/09/slider-ffpf_optimized.webp
   <div style="--d: flex; --jc:space-between; --fd:column; --m:2em 0">
     <figure style="--bg:grey; --br: 5px; --of: hidden; --grad: 0deg; --pos: relative;
   --d: block;">
-      <a href="/donate">
-        <img src="/public/uploads/webp/Donationb.webp" alt="Please give" style="--minh:6rem">
+      <a href="{{ c.donate.href }}">
+        <img src="{{ c.donate.photo.src }}" alt="{{ c.donate.photo.alt }}" style="--minh:6rem">
         <figcaption id="target-grad" style="--inset: 0; --pos: absolute;
       --d:flex; --fd:column; --jc:center; --ai:center; --ta:center">
 
@@ -82,19 +49,19 @@ big_image: /wp-content/uploads/2019/09/slider-ffpf_optimized.webp
 
 <!-- Gala modal: rotating 27th Annual Gala posters, linking to /2026/.
      Shows on page load; closing reveals a floating pill so visitors can reopen it. -->
-<div id="gala-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="27th Annual Gala announcement">
+<div id="gala-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="{{ c.gala.label }}">
   <div class="modal-content">
-    <span class="modal-close" role="button" tabindex="0" aria-label="Close announcement">&times;</span>
-    <a href="/2026/" id="gala-modal-link">
-      <img id="gala-modal-img" src="/public/uploads/2026/gala-01.jpg" alt="27th Annual Gala — 14 November 2026, Le Châteaubriand. Open the 2026 page." style="max-height: 70vh; width: 100%; --maxw:80vw; object-fit: contain; display: block;">
+    <span class="modal-close" role="button" tabindex="0" aria-label="{{ c.gala.close }}">&times;</span>
+    <a href="{{ c.gala.href }}" id="gala-modal-link">
+      <img id="gala-modal-img" src="{{ c.gala.poster.src }}" alt="{{ c.gala.poster.alt }}" style="max-height: 70vh; width: 100%; --maxw:80vw; object-fit: contain; display: block;">
     </a>
-    <button class="gala-modal-prev" type="button" aria-label="Previous poster">&#10094;</button>
-    <button class="gala-modal-next" type="button" aria-label="Next poster">&#10095;</button>
-    <div class="gala-modal-dots" role="tablist" aria-label="Choose poster"></div>
+    <button class="gala-modal-prev" type="button" aria-label="{{ c.gala.previous }}">&#10094;</button>
+    <button class="gala-modal-next" type="button" aria-label="{{ c.gala.next }}">&#10095;</button>
+    <div class="gala-modal-dots" role="tablist" aria-label="{{ c.gala.choose }}"></div>
   </div>
 </div>
 
-<button id="gala-reopen" type="button" class="hidden">27th Annual Gala — 14 Nov</button>
+<button id="gala-reopen" type="button" class="hidden">{{ c.gala.reopen }}</button>
 
 <style>
   .modal {
@@ -206,7 +173,7 @@ big_image: /wp-content/uploads/2019/09/slider-ffpf_optimized.webp
   #gala-reopen:hover { background: #5d0909; }
 
   .parallax {
-    background-image: url("/public/uploads/2024/08/homepage-img.webp");
+    background-image: url("{{ c.parallax.src }}");
     background-attachment: fixed;
     background-position: center;
     background-repeat: no-repeat;
@@ -217,6 +184,9 @@ big_image: /wp-content/uploads/2019/09/slider-ffpf_optimized.webp
 <script>
   // Rotating gala modal: cycles the 12 posters, links to /2026/.
   (function () {
+    // Screen-reader text from home.yml; {n} and {total} are filled in below.
+    var DOT_LABEL = {{ c.gala.dot | dump | safe }};
+    var POSTER_ALT = {{ c.gala.poster_alt | dump | safe }};
     var posters = [];
     for (var i = 1; i <= 12; i++) {
       var n = ('0' + i).slice(-2);
@@ -238,7 +208,7 @@ big_image: /wp-content/uploads/2019/09/slider-ffpf_optimized.webp
       var dot = document.createElement('button');
       dot.type = 'button';
       dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', 'Show poster ' + (i + 1) + ' of ' + posters.length);
+      dot.setAttribute('aria-label', DOT_LABEL.replace('{n}', i + 1).replace('{total}', posters.length));
       dot.addEventListener('click', function (e) { e.stopPropagation(); show(i); restart(); });
       dotsBox.appendChild(dot);
       // Warm the cache so rotation is instant.
@@ -249,7 +219,7 @@ big_image: /wp-content/uploads/2019/09/slider-ffpf_optimized.webp
     function show(i) {
       index = (i + posters.length) % posters.length;
       img.src = posters[index];
-      img.alt = '27th Annual Gala poster ' + (index + 1) + ' of ' + posters.length + ' — 14 November 2026, Le Châteaubriand. Open the 2026 page.';
+      img.alt = POSTER_ALT.replace('{n}', index + 1).replace('{total}', posters.length);
       dots.forEach(function (d, j) { d.setAttribute('aria-selected', j === index ? 'true' : 'false'); });
     }
     function restart() {

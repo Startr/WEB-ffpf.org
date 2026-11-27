@@ -1,0 +1,11 @@
+---
+layout: layouts/base.njk
+lang: en
+big_image: /wp-content/uploads/2018/10/GenevieveCote-Operating.webp
+eleventyComputed:
+  title: "{{ copy[lang].about.title }}"
+  subtitle: "{{ copy[lang].about.subtitle }}"
+  description: "{{ copy[lang].about.description }}"
+---
+{#- Text and photos: src/_data/copy/en/about.yml. Design: src/_includes/pages/about.njk. -#}
+{% include "pages/about.njk" %}

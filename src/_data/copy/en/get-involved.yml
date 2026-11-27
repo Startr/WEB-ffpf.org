@@ -1,0 +1,123 @@
+# /get-involved/: the page's text and photos. The design is src/_includes/pages/get-involved.njk.
+# Text fields take Markdown: a blank line starts a new paragraph.
+# After an edit, run `npm run translate -- get-involved` to refresh the French draft.
+
+title: GET INVOLVED
+subtitle: We need you
+# The site's default description (src/_data/metadata.js): the page had none of its own.
+description: The Freedom from Poverty Foundation non-profit foundation works to break the cycle of poverty in families through surgical, educational and community-based missions. Each dollar raised is used to improve the quality of life of the population in this region and to help them become independent, in the short, medium and long term.
+
+donation:
+  heading: Make A Difference
+  body: |
+    Sometimes, it’s hard to know where to begin when you want to help. You may not be able to join us at our events, but that doesn’t mean you can’t make an impact. A simple donation can bring relief and hope to those in need, showing them they are not alone.
+
+    Every contribution, big or small, goes directly toward purchasing essential medications and medical supplies. These resources save lives, ease suffering, and give vulnerable individuals a chance at a better tomorrow. Your kindness can make all the difference. **It Starts With You.**
+  button:
+    label: Make a donation
+    href: /donate/
+
+volunteer:
+  heading: BE A VOLUNTEER
+  subheading: WE NEED YOU
+  body: |
+    It is thanks to our many volunteers that we are able to make a difference. Our team is made up of a wide range of humanitarian workers:
+
+    - Nurses
+    - Occupational therapists
+    - Doctors
+    - Accountants
+    - Students and many others.
+
+    All have in common the determination to make a significant difference in the daily life of the less fortunate and to help them build a better future.
+
+    These people dedicate themselves with humanism, generosity and empathy so that the families of this region can aspire to a better life.
+  join:
+    text: You want to join our team?
+    label: Contact us now.
+    href: /contact/
+  # Contact details are also on /contact/ (contact.yml) and in the footer (site.yml); change them together.
+  email:
+    label: "Email address:"
+    href: mailto:info@ffpf.org
+    text: info@ffpf.org
+  photos:
+    - src: /wp-content/uploads/2018/10/Volunteers-02-768x512.webp
+      alt: the happy faces of FFPF patients and medical team
+    - src: /wp-content/uploads/2018/10/Volunteer-Student-03-600x400.webp
+      alt: FFPF nurses and doctors
+  questions:
+    - heading: WHO CAN APPLY?
+      body: |
+        Students as well as professionals are always welcome to work with us. Persons having experience in healthcare and humanitarian activities and other NGO related experience will be preferred.
+    - heading: WHAT ARE THE BENEFITS?
+      body: |
+        Volunteers participating in our activities will be provided the relevant experience letters and recommendations and will be able to become a part of someone’s life changing treatments.
+
+apply:
+  heading: HOW TO APPLY?
+  steps:
+    - label: STEP 1
+      heading: CONTACT US
+      text: Write to us if you would like to be part of the great humanitarian work.
+    - label: STEP 2
+      heading: TELEPHONIC DISCUSSION
+      text: To get to know you, we will have an initial discussion on telephone to understand your motivation and relevant experiences.
+    - label: STEP 3
+      heading: FACE TO FACE DISCUSSION
+      text: After the telephonic discussion we would invite you for a coffee or tea to discuss the opportunities that we currently have or might have in the future.
+    - label: STEP 4
+      heading: START THE WORK
+      text: Welcome to our team! Help us to help others.
+
+fundraising:
+  heading: FUNDRAISING
+  subheading: Fundraising Dinner - Freedom from Poverty Foundation
+  when: Every November - 7985 Maurice-Duplessis Blvd., Montreal
+  details:
+    heading: DETAILS
+    body: |
+      Join us for an inspiring evening dedicated to transforming lives across India. Discover the passionate and compassionate individuals who are committed to forging a brighter future for underprivileged communities, starting in Jamkhed and now expanding their mission pan-India. Together, we are building a movement to break the cycle of poverty and provide life-changing opportunities to those who need them most.
+    # A photo without `alt` is shown without one, as before.
+    photos:
+      - src: /wp-content/uploads/2018/10/Family-04-400x250.webp
+        alt: Mother and young patient
+      - src: /public/uploads/webp/Fundraising.webp
+    more: |
+      This fundraising dinner is more than just an event—it’s a celebration of culture, hope, and collective impact. Indulge in authentic regional cuisine, enjoy an open bar, and dance the night away to vibrant beats from our DJ. Every contribution made during this evening will directly fund future initiatives, from surgical missions to empowering families with the tools to rewrite their stories. Your support has the power to spark change, and we can’t wait to share this incredible journey with you!
+  tickets:
+    heading: "TO PURCHASE TICKETS:"
+    email:
+      label: "Email:"
+      href: mailto:info@ffpf.org
+      text: info@ffpf.org
+    cost:
+      label: "Cost:"
+      prices:
+        - $150 per person
+        - $1500 for 10 people
+    button:
+      label: Make a donation
+      href: /donate/
+
+sponsorship:
+  heading: Sponsorship
+  subheading: Sponsor A Camp In Name of Your Loved Ones
+  # The template fills in two placeholders; keep them as they are in a translation:
+  #   {href}      the link to the sponsor page, `href` below
+  #   {deadline}  the sign-up deadline, from src/_data/dinner2026.js (deadline.<lang>),
+  #               so it changes there with the rest (AGENTS.md, Footguns)
+  note: |
+    **27th Annual Dinner, 14 November 2026:** businesses can [become a Gold or Silver sponsor]({href}); sign-ups closed on {deadline}.
+  href: /sponsors/
+  camps:
+    - heading: Sponsor A Surgical Camp
+      href: /donate/
+      photo:
+        src: /public/uploads/webp/surgery.webp
+      note: Your sponsorship inquiry will be directed to our donation portal for immediate support.
+    - heading: Sponsor A Dental Camp
+      href: /donate/
+      photo:
+        src: /public/uploads/webp/d3.webp
+      note: Your sponsorship inquiry will be directed to our donation portal for immediate support.

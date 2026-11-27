@@ -58,9 +58,10 @@
       --top: 0;
       --w: 100%;
       user-select: none;">
-      <a href="#skip" style="--pos: absolute; --t: translateY(-200%); --t-focus: none; --z: 1001; --bg: var(--white); --p: 0.5em 1em">Skip to main content</a>
-      <a class="home-link" style="--d: none" href="/">{{ metadata.title }}</a>
-      {% include "./base/nav_en.html" %}
+      {%- set s = (copy[lang] and copy[lang].site) or copy.en.site %}
+      <a href="#skip" style="--pos: absolute; --t: translateY(-200%); --t-focus: none; --z: 1001; --bg: var(--white); --p: 0.5em 1em">{{ s.skip }}</a>
+      <a class="home-link" style="--d: none" href="{{ '/' | twin(lang) }}">{{ metadata.title }}</a>
+      {% include "./base/nav.html" %}
     </header>
 
     <main style="--m: 0.8rem" id="skip">
@@ -91,21 +92,25 @@
         --c: white;
         --p: 20px;
       ">
+      {#- Text: src/_data/copy/<lang>/site.yml. The legal name and CRA number stay here. -#}
       <nav aria-label="Footer" style="--d: flex; --fw: wrap; --g: 0.5em 1.5em">
-        <a style="--c: white" href="/contact/">Contact Us</a>
-        <a href="https://www.facebook.com/freedomfrompoverty/" target="_blank" rel="noopener" style="--c: white">Follow us on Facebook</a>
-        <a href="https://www.instagram.com/ffpf_org?igsh=MXF4d2tjZGF6dHRhMw==" target="_blank" rel="noopener" style="--c: white">Follow us on Instagram</a>
-        <a href="/donate" style="--c: white">Donate</a>
+        {%- for link in s.footer.links %}
+        {%- if link.href.startsWith("http") %}
+        <a href="{{ link.href }}" target="_blank" rel="noopener" style="--c: white">{{ link.label }}</a>
+        {%- else %}
+        <a style="--c: white" href="{{ link.href | twin(lang) }}">{{ link.label }}</a>
+        {%- endif %}
+        {%- endfor %}
       </nav>
       <p style="--m: 20px 0">
-        Freedom From Poverty Foundation<br>
-        1333 Stravinski Avenue, Brossard, QC J4X 2C5
+        {{ s.footer.org }}<br>
+        {{ s.footer.address }}
       </p>
       <p style="--m: 20px 0">
-        La Fondation de la Libération de la Pauvreté Inc. | CRA Registration #: 892570938RR0001
+        La Fondation de la Libération de la Pauvreté Inc. | {{ s.footer.cra_label }} 892570938RR0001
       </p>
       <p style="--m: 20px 0">
-        Copyright © Freedom From Poverty Foundation
+        {{ s.footer.copyright }}
       </p>
     </footer>
     </body>
