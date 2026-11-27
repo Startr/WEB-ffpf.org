@@ -14,6 +14,25 @@
 
 set -euo pipefail
 
+# Git flow: work happens on develop, and master is the live site. master takes
+# release and hotfix merges (git merge does not run this hook) and Decap CMS
+# edits (made on GitHub, where no local hook runs). Concluding a conflicted
+# merge is allowed; a deliberate commit needs ALLOW_MASTER_COMMIT=1.
+branch=$(git symbolic-ref --short HEAD 2>/dev/null || true)
+if [ "$branch" = "master" ] && [ "${ALLOW_MASTER_COMMIT:-0}" != "1" ] &&
+	! git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+	cat >&2 <<EOF
+pre-commit: BLOCKED - this would commit straight to master, the live site.
+
+Work on develop instead (AGENTS.md, "Branches and releases"):
+  1. Move the change:   git stash && git switch develop && git stash pop
+  2. Or start a branch: git flow feature start <name>  (or: make wt NAME=<name>)
+  3. A fix the live site can't wait for: make hotfix, then make hotfix_finish
+  4. Deliberate exception: ALLOW_MASTER_COMMIT=1 git commit ...
+EOF
+	exit 1
+fi
+
 MAX_MB=20
 MAX_BYTES=$((MAX_MB * 1024 * 1024))
 

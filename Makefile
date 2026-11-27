@@ -1,7 +1,74 @@
-.PHONY: sage-agent
+# Makefile for Startr/WEB-ffpf.org (ffpf.org), aligned with /startr-init.
+# Sections: 1 help, 2 variables, 4 custom targets, worktree block,
+# 8 show_vars + verify, 9 git-flow-next release/hotfix, 10 things_clean, 11 .PHONY.
+# Branches: work on develop; master is the live site (AGENTS.md, "Branches and releases").
 
+# 1. help (default target — must come first)
+help:
+	@echo "================================================"
+	@echo "       $(OWNER)/$(PROJECT_NAME) by Startr.Cloud"
+	@echo "================================================"
+	@echo "This is the default make command."
+	@echo "This command lists available make commands."
+	@echo ""
+	@echo "Usage example:"
+	@echo "    make it_run"
+	@echo ""
+	@echo "Available make commands:"
+	@echo ""
+	@LC_ALL=C $(MAKE) -pRrq -f $(firstword $(MAKEFILE_LIST)) : 2>/dev/null | \
+		awk -v RS= -F: '/(^|\n)# Files(\n|$$)/,/(^|\n)# Finished Make data base/ { \
+		if ($$1 !~ "^[#.]") {print $$1}}' | \
+		sort | \
+		grep -E -v -e '^[^[:alnum:]]' -e '^$@$$'
+	@echo ""
+
+# 2. Dynamic variables (git-derived)
+# Dynamic variable extraction (mirrors startr.sh)
+PROJECTPATH := $(shell git rev-parse --show-toplevel)
+PROJECT     := $(shell echo $$(basename $(PROJECTPATH)) | tr '[:upper:]' '[:lower:]')
+# Use symbolic-ref (clean failure on empty repos) → short SHA (detached HEAD) → develop fallback.
+# Do NOT use `git rev-parse --abbrev-ref HEAD` — it prints "HEAD" to stdout AND fails on a
+# no-commits repo, producing a corrupted "HEAD develop" value.
+FULL_BRANCH := $(shell git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null || echo "develop")
+BRANCH      := $(shell echo $(FULL_BRANCH) | sed 's/.*\///' | tr '[:upper:]' '[:lower:]')
+TAG         := $(shell git describe --always --tag 2>/dev/null || echo "v0.0.0")
+
+# Owner and project name extracted from git remote URL
+REMOTE_URL   := $(shell git config --get remote.origin.url 2>/dev/null || echo "unknown/unknown")
+OWNER        := $(shell echo $(REMOTE_URL) | sed -E 's|.*[:/]([^/]+)/[^/]+(.git)?$$|\1|')
+PROJECT_NAME := $(shell echo $(REMOTE_URL) | sed -E 's|.*[:/][^/]+/([^/]+)(.git)?$$|\1|' | sed 's/\.git$$//')
+
+# Container name (used by Docker block if present)
+CONTAINER := $(PROJECT)-$(BRANCH)
+
+# Load environment overrides from .env if present
+-include .env
+
+# 4. Project-specific custom targets
 sage-agent: ## Launch Agent with Sage
 	@claude
+
+it_run:
+	bun run start
+
+it_build:
+	bun run build
+
+# One-time setup per clone: the repo's git hooks (size guard, no commits on
+# master) and dependencies. npm ci, not bun install: bun.lockb is stale
+# against package.json (AGENTS.md, Footguns).
+this_dev_env: require_gitflow_next
+	git config core.hooksPath .githooks
+	npm ci
+
+# Decap CMS commits straight to master, so its edits are hotfixes. This merges
+# them into develop; every *_release target runs it first.
+cms_sync: require_gitflow_next
+	git switch develop
+	git fetch origin master:master
+	git pull --ff-only origin develop
+	git merge --no-edit master
 
 ## >>> startr worktree block v1 (startr.sh/Makefile, 2026-11-12) >>>
 ## One checkout per repo. A worktree is for one parallel task, and it goes
@@ -114,3 +181,84 @@ wt_tidy:
 wt_check:
 	@$(wt_sh); $(wt_check_sh)
 ## <<< startr worktree block v1 <<<
+
+# 8. show_vars + verify (debug / one-shot self-check)
+show_vars:
+	@echo "=== Dynamic Variables ==="
+	@echo "PROJECTPATH=$(PROJECTPATH)"
+	@echo "PROJECT=$(PROJECT)"
+	@echo "OWNER=$(OWNER)"
+	@echo "PROJECT_NAME=$(PROJECT_NAME)"
+	@echo "FULL_BRANCH=$(FULL_BRANCH)"
+	@echo "BRANCH=$(BRANCH)"
+	@echo "TAG=$(TAG)"
+	@echo "CONTAINER=$(CONTAINER)"
+	@echo "REMOTE_URL=$(REMOTE_URL)"
+	@echo ""
+
+# One-shot scaffold self-check. Bundles every read-only verification into a
+# single make invocation so post-scaffold testing isn't N separate processes.
+verify: show_vars require_gitflow_next
+	@echo "=== Targets defined in this Makefile ==="
+	@LC_ALL=C $(MAKE) -pRrq -f $(firstword $(MAKEFILE_LIST)) : 2>/dev/null | \
+		awk -v RS= -F: '/(^|\n)# Files(\n|$$)/,/(^|\n)# Finished Make data base/ { \
+		if ($$1 !~ "^[#.]") {print "  " $$1}}' | \
+		sort -u | \
+		grep -E -v -e '^  [^[:alnum:]]'
+	@echo ""
+	@echo "OK: Makefile scaffold verified."
+
+# 9. Git-flow-next release/hotfix flow
+# Local changes from the /startr-init standard (to take upstream):
+#   - tags are read with --list 'v*', so a stray tag such as
+#     backup-before-blob-cleanup can never seed the next version;
+#   - each *_release runs cms_sync first, and each *_finish fast-forwards
+#     master from origin, because Decap commits to master between releases;
+#   - hotfix_finish ends on develop, not master, so no one is left on master.
+require_gitflow_next:
+	@if ! git flow version 2>/dev/null | grep -q 'git-flow-next'; then \
+		echo "Error: git-flow-next required (Go rewrite). Install: brew install git-flow-next"; \
+		exit 1; \
+	fi
+
+minor_release: require_gitflow_next cms_sync
+	# Start a minor release with incremented minor version
+	git flow release start $$(git tag --list 'v*' --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1"."$$2+1".0"}') && echo "or use 'make release_finish' to finish the release"
+
+patch_release: require_gitflow_next cms_sync
+	# Start a patch release with incremented patch version
+	git flow release start $$(git tag --list 'v*' --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1"."$$2"."$$3+1}') && echo "or use 'make release_finish' to finish the release"
+
+major_release: require_gitflow_next cms_sync
+	# Start a major release with incremented major version
+	git flow release start $$(git tag --list 'v*' --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1+1".0.0"}') && echo "or use 'make release_finish' to finish the release"
+
+hotfix: require_gitflow_next
+	# Start a hotfix with incremented n.n.n.n version (incrementing the fourth number)
+	git flow hotfix start $$(git tag --list 'v*' --sort=-v:refname | sed 's/^v//' | head -n 1 | awk -F'.' '{print $$1"."$$2"."$$3"."$$4+1}') && echo "or use 'make hotfix_finish' to finish the hotfix"
+
+release_finish: require_gitflow_next
+	git fetch origin master:master
+	git flow release finish && git push origin develop && git push origin master && git push --tags && git checkout develop
+
+hotfix_finish: require_gitflow_next
+	git fetch origin master:master
+	git flow hotfix finish && git push origin develop && git push origin master && git push --tags && git checkout develop
+
+# 10. things_clean
+# WARNING: things_clean wipes ALL gitignored files including:
+#   .claude/                      - this clone's local agent settings
+#   communication/media/          - campaign media kept off git
+#   communication/*.pptx          - deck sources (dinner thank-you, FFPF reference)
+#   docs/flyers/dinner-2026/out/  - rendered dinner flyers
+#   .obsidian/workspace.json      - Obsidian layout
+# It preserves any file matching .env* (e.g. .env, .env.local, .env.production).
+# For a routine wipe, rebuild instead: npm run buildfresh empties dist/ only.
+things_clean:
+	git clean --exclude='!.env*' -Xdf
+
+# 11. .PHONY declarations (the worktree block declares its own)
+.PHONY: help show_vars verify require_gitflow_next \
+	minor_release patch_release major_release hotfix \
+	release_finish hotfix_finish things_clean \
+	it_run it_build this_dev_env cms_sync sage-agent

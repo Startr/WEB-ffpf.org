@@ -28,11 +28,22 @@ Patient media and large files go on the shared drive; the pre-commit hook blocks
 Eleventy 3 builds `src/` into `dist/`: `bun install`, `bun run start`, `bun run build`.
 Netlify site `ffpf` serves `dist/` behind Cloudflare; the live site matches `master` (2026-10-20), so a push to `master` publishes.
 
-Decap CMS at `/admin` commits straight to `master`, so pull before editing; `develop` has not moved since 2025-06-28.
+Decap CMS at `/admin` commits straight to `master`, so pull before editing; its edits are hotfixes (see Branches and releases).
 English sits at the root, French under `/fr/`.
 `/drafts/` holds design drafts for internal review: unlisted (noindex meta and `src/_headers`), generated from `docs/design-drafts/` by `node docs/design-drafts/build.mjs`; never link to it, and keep it to content already public.
 Keep the `/wp-content/` URLs from the WordPress import: old links and `og:image` use them. `src/src/`, a 2024 copy of the old WordPress site, is out of the build.
 `/donate` reaches CanadaHelps through a Cloudflare 302 on `/donate/`; `src/donate/index.html` (a meta refresh) shadows `src/_redirects`. Matomo on `visitas.startr.cloud` (site 7) counts visits.
+
+## Branches and releases
+Git flow, run with git-flow-next through the Makefile (Alexander, 2026-11-27): work on `develop` or a branch from it, never on `master`.
+`master` is the live site; it takes release and hotfix merges and Decap edits, nothing else.
+New clone: `brew install git-flow-next`, then `make this_dev_env` turns on `.githooks/` and runs `npm ci`.
+A change: `make wt NAME=<name>` (a `feature/` branch in its own worktree) or `git flow feature start <name>`; land it in `develop` with `git flow feature finish` or a pull request into `develop`.
+A release: `make minor_release` (or `patch_release`, `major_release`), build and check the release branch, then `make release_finish`; it tags `vX.Y.Z` and pushes `develop`, `master` and the tag, and the push publishes.
+A fix the live site can't wait for: `make hotfix`, then `make hotfix_finish`.
+Decap edits are hotfixes: they reach `master` and go live at once. `make cms_sync` merges them into `develop`, and every `*_release` target runs it first.
+The pre-commit hook refuses a commit on `master` (`ALLOW_MASTER_COMMIT=1` for a deliberate one); the GitHub settings that back it are on the "Adopt git flow" card in `TODO.md`.
+Tags start at `v1.0.0`, the live site on 2026-11-27 (`c0b43aa`). `make` lists every target; `make verify` checks the Makefile.
 
 ## Names and numbers
 Legal name: La Fondation de la Libération de la Pauvreté Inc.
@@ -64,6 +75,7 @@ startr.style loads unpinned from the CDN, so an upstream release can change the 
 A `--w-xl: 100vw` inside `<main>` (which has a margin) scrolls the page sideways; let blocks take the column's width.
 Netlify's `_redirects` loses to a real file at the same path unless the rule ends in `!`.
 Netlify keeps the last build's `dist/` between builds, so a deleted page stayed live until `netlify.toml` switched to `npm run buildfresh` (2026-11-20).
+`make things_clean` deletes every gitignored file, including `communication/` media and decks and `.claude/`; the Makefile lists them above the target.
 `bun.lockb` is stale against `package.json` (2026-10-25), so `bun install --frozen-lockfile` fails; `npm ci` installs from `package-lock.json` without touching tracked files.
 The dinner's deadline is in `src/_data/dinner2026.js`, the copy its comment lists, and PocketBase's create rule; change them together. A new rule needs a new migration (as `004_deadline_12_nov.js`), because the deployed server never reruns `001_sponsors.js`.
 

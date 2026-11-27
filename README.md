@@ -2,10 +2,16 @@
 
 New site status: [![Netlify Status](https://api.netlify.com/api/v1/badges/a9809edf-f8fb-4d9a-9f95-dcd407e90aef/deploy-status)](https://app.netlify.com/sites/ffpf/deploys)
 
-To get started simply install the dependencies using bun and then run the development server:
+## Getting started
 
 ```bash
-bun install
-bun run start
+brew install git-flow-next   # once per machine
+make this_dev_env            # once per clone: git hooks and dependencies
+make it_run                  # development server with live reload
 ```
- This will start a development server on and you can view the site in your browser.
+
+`make` on its own lists every target.
+
+## Branches
+
+Work on `develop`, never on `master`. `master` is the live site: Netlify publishes every push to it. Features, releases and hotfixes go through git flow and the Makefile, as described in [AGENTS.md, "Branches and releases"](AGENTS.md#branches-and-releases).

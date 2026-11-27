@@ -84,6 +84,7 @@ For each task, define:
 - Organize code logically in appropriate directories
 
 **Git Workflow:**
+- Git flow: branch from `develop`, never commit to `master`; see [AGENTS.md, "Branches and releases"](../AGENTS.md#branches-and-releases)
 - Descriptive commit messages
 - Atomic commits (one logical change per commit)
 - Check off TODO items in commit messages when completed

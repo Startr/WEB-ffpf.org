@@ -147,6 +147,22 @@
 
 ### Site and organisation
 
+- [ ] [MIXED] **Adopt git flow** (Alexander, 2026-11-27): more people are joining web dev, so work moves to `develop` and `master` takes only releases, hotfixes and Decap edits
+  - [x] [WE] Tagged the live site `v1.0.0` (`c0b43aa`); fast-forwarded `develop` (59 commits behind `master`) and pushed it (2026-11-27)
+  - [x] [WE] Moved the 2026-11-22 work in progress off `master` to `feature/copy-files` (pushed, not merged)
+  - [x] [WE] Makefile aligned with `/startr-init`: `help` first, `verify`, release and hotfix targets, `cms_sync`, `this_dev_env`, `things_clean` warning; `make verify` passes
+  - [x] [WE] Pre-commit hook refuses commits on `master`; AGENTS.md "Branches and releases", README and `docs/DEVELOPMENT_WORKFLOW.md` describe the flow
+  - [ ] [MANUALLY] GitHub: make `develop` the default branch (blocked for agents by the permission check, 2026-11-27)
+  - [ ] [MANUALLY] GitHub rulesets: no force push or deletion on `master` and `develop`; `master` refuses pushes below Maintain
+  - [ ] [MANUALLY] Raise `info-ffpf` to Maintain before that ruleset, so its Decap edits still publish; anyone else who edits through Decap needs Maintain too
+  - [ ] [MANUALLY] Optional: Netlify branch deploy of `develop` as a staging preview (Netlify settings; agents never sign in)
+  - [ ] [WE] Take upstream to `/startr-init`: read tags with `--list 'v*'`; end `hotfix_finish` on `develop`
+  - [ ] [WE] Review `feature/copy-files` and land it in `develop`
+- [ ] [WE] **Trial Sveltia CMS in place of Decap** (Alexander, 2026-11-27): a near drop-in for `src/admin/config.yml`, side-by-side English and French, and an editorial workflow that turns each edit into a pull request
+  - [ ] [WE] On a feature branch: swap the CMS script, keep `config.yml`, test GitHub login first
+  - [ ] [MANUALLY] Decide whether CMS edits go through pull requests into `master`; one-click AI translation stays a draft under the French review rule
+- [ ] [WE] **Triage Dependabot** (found 2026-11-27): GitHub reports 98 alerts on the default branch (11 critical, 54 high, 32 moderate, 1 low)
+
 - [ ] [MIXED] **Officer review** (Alexander, 2026-10-20): the review's fixes went live with `6ef10aa` (2026-10-21) without a PR, so Dr. D or Vinod confirm them after the fact; sign-off through DocuSeal (`seal.startr.cloud`), links in Alexander's own email
   - [x] [WE] Layout (Alexander signs off): phone nav, sideways scroll, header and footer contrast, contact map, skip link, keyboard submenus, gala popup without JavaScript; checked at 390px and 1280px on a local build (2026-10-20)
   - [x] [WE] For officers: French "Donner" links, CRA number, French legal footer, "Frome", the president's name; `/src/` out of the build (2026-10-20)
@@ -167,6 +183,7 @@
   - [ ] `communication/donor-dinner-thankyou-2026.md` holds a placeholder for the patient's name: fill it outside git
   - [ ] [MANUALLY] Pick one: trim `team_members.md` to what the site shows and stay public, or make the repo private (Netlify and the CMS's GitHub backend work with a private repo; CMS editors then need repo access)
   - [ ] [MANUALLY] Decide whether the old versions in history need a rewrite
+  - [ ] `WhatsApp Image 2026-10-12 at 21.53.04.jpeg` and `donor-dinner-thankyou-2026.pdf` are tracked at the repo root: check them for patient or donor details (found 2026-11-27)
 - [ ] [SITE] **Fix site-wide metadata** (found 2026-10-20)
   - [x] `src/_data/metadata.js`: the title reads "Freedom Frome Poverty Foundation" (fixed on `feature/officer-review`)
   - [ ] `src/_data/metadata.js`: the author is an `example.com` placeholder
