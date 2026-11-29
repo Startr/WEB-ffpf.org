@@ -152,9 +152,10 @@
   - [x] [WE] Moved the 2026-11-22 work in progress off `master` to `feature/copy-files` (pushed, not merged)
   - [x] [WE] Makefile aligned with `/startr-init`: `help` first, `verify`, release and hotfix targets, `cms_sync`, `this_dev_env`, `things_clean` warning; `make verify` passes
   - [x] [WE] Pre-commit hook refuses commits on `master`; AGENTS.md "Branches and releases", README and `docs/DEVELOPMENT_WORKFLOW.md` describe the flow
-  - [ ] [MANUALLY] GitHub: make `develop` the default branch (blocked for agents by the permission check, 2026-11-27)
-  - [ ] [MANUALLY] GitHub rulesets: no force push or deletion on `master` and `develop`; `master` refuses pushes below Maintain
-  - [ ] [MANUALLY] Raise `info-ffpf` to Maintain before that ruleset, so its Decap edits still publish; anyone else who edits through Decap needs Maintain too
+  - [x] [MANUALLY] GitHub: `develop` is the default branch (Alexander, 2026-11-27)
+  - [x] [MANUALLY] Raised `info-ffpf` to Maintain, so its Decap edits still publish; anyone else who edits through Decap needs Maintain too (Alexander, 2026-11-27)
+  - [x] [WE] GitHub rulesets 28342131 (no force push or deletion on `master` and `develop`) and 28342132 (`master` refuses pushes below Maintain; bypass admin, maintain), on Alexander's word (2026-11-29)
+  - [ ] [MANUALLY] Pending admin invitation for `calroc` (seen 2026-11-29): keep or revoke; admin bypasses both rulesets
   - [ ] [MANUALLY] Optional: Netlify branch deploy of `develop` as a staging preview (Netlify settings; agents never sign in)
   - [ ] [WE] Take upstream to `/startr-init`: read tags with `--list 'v*'`; end `hotfix_finish` on `develop`
   - [ ] [WE] Review `feature/copy-files` and land it in `develop`
