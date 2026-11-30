@@ -155,7 +155,7 @@
   - [x] [MANUALLY] GitHub: `develop` is the default branch (Alexander, 2026-11-27)
   - [x] [MANUALLY] Raised `info-ffpf` to Maintain, so its Decap edits still publish; anyone else who edits through Decap needs Maintain too (Alexander, 2026-11-27)
   - [x] [WE] GitHub rulesets 28342131 (no force push or deletion on `master` and `develop`) and 28342132 (`master` refuses pushes below Maintain; bypass admin, maintain), on Alexander's word (2026-11-29)
-  - [ ] [MANUALLY] Pending admin invitation for `calroc` (seen 2026-11-29): keep or revoke; admin bypasses both rulesets
+  - [x] [WE] Revoked the pending admin invitation for `calroc`: no time to work on FFPF yet; re-invite later at the level he needs (Alexander, 2026-11-30)
   - [ ] [MANUALLY] Optional: Netlify branch deploy of `develop` as a staging preview (Netlify settings; agents never sign in)
   - [ ] [WE] Take upstream to `/startr-init`: read tags with `--list 'v*'`; end `hotfix_finish` on `develop`
   - [ ] [WE] Review `feature/copy-files` and land it in `develop`
