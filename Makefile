@@ -214,7 +214,11 @@ verify: show_vars require_gitflow_next
 #     backup-before-blob-cleanup can never seed the next version;
 #   - each *_release runs cms_sync first, and each *_finish fast-forwards
 #     master from origin, because Decap commits to master between releases;
-#   - hotfix_finish ends on develop, not master, so no one is left on master.
+#   - hotfix_finish ends on develop, not master, so no one is left on master;
+#   - each *_finish pushes develop, master and only the tag it just made,
+#     never `git push --tags`: a local-only tag (here backup-before-blob-cleanup,
+#     the history before the big-file cleanup) must never reach the public repo.
+#     -m sets the tag message, so finish never waits on an editor.
 require_gitflow_next:
 	@if ! git flow version 2>/dev/null | grep -q 'git-flow-next'; then \
 		echo "Error: git-flow-next required (Go rewrite). Install: brew install git-flow-next"; \
@@ -239,11 +243,13 @@ hotfix: require_gitflow_next
 
 release_finish: require_gitflow_next
 	git fetch origin master:master
-	git flow release finish && git push origin develop && git push origin master && git push --tags && git checkout develop
+	V=$$(git branch --show-current | sed 's|^release/||'); \
+	git flow release finish -m "Release v$$V" && git push origin develop master "v$$V" && git checkout develop
 
 hotfix_finish: require_gitflow_next
 	git fetch origin master:master
-	git flow hotfix finish && git push origin develop && git push origin master && git push --tags && git checkout develop
+	V=$$(git branch --show-current | sed 's|^hotfix/||'); \
+	git flow hotfix finish -m "Hotfix v$$V" && git push origin develop master "v$$V" && git checkout develop
 
 # 10. things_clean
 # WARNING: things_clean wipes ALL gitignored files including:
