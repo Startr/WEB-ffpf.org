@@ -165,7 +165,8 @@
 - [ ] [WE] **Triage Dependabot** (found 2026-11-27): GitHub reported 98 alerts on the default branch (11 critical, 54 high, 32 moderate, 1 low); all build- or tool-time, none served to visitors
   - [x] [WE] npm (4): `npm audit fix` changed only `package-lock.json`; 0 vulnerabilities; built site identical, 0 of 945 files differ (2026-12-04)
   - [x] [WE] `Pipfile.lock` (43, `python-pptx` for decks) and `utils/Pipfile.lock` (51, import scripts) re-locked: Pillow 13.0.0, certifi 2026.11.20, urllib3 2.8.0, soupsieve 4.1.4; imports and `_unstylish.py` WebP conversion pass (2026-12-04)
-  - [ ] [WE] Confirm GitHub closed the alerts after the push to `develop`; release so `master`, which Netlify builds, gets the npm fix
+  - [x] [WE] GitHub rescanned `develop`: 0 open alerts (2026-12-04)
+  - [ ] [WE] Release (`make patch_release`, `v1.0.2`) so `master`, which Netlify builds, gets the npm fix
   - [ ] [MANUALLY] Decide whether the root `Pipfile` (only `python-pptx`) belongs in the repo: Netlify may install it on every build
 
 - [ ] [MIXED] **Officer review** (Alexander, 2026-10-20): the review's fixes went live with `6ef10aa` (2026-10-21) without a PR, so Dr. D or Vinod confirm them after the fact; sign-off through DocuSeal (`seal.startr.cloud`), links in Alexander's own email
