@@ -77,6 +77,7 @@ Netlify's `_redirects` loses to a real file at the same path unless the rule end
 Netlify keeps the last build's `dist/` between builds, so a deleted page stayed live until `netlify.toml` switched to `npm run buildfresh` (2026-11-20).
 `make things_clean` deletes every gitignored file, including `communication/` media and decks and `.claude/`; the Makefile lists them above the target.
 Never run `git push --tags`: Alexander's clone keeps a local tag, `backup-before-blob-cleanup`, holding the history from before the big-file cleanup. The finish targets push only the tag they make.
+Netlify installs any `Pipfile` or `requirements.txt` at the repo root on every build, so keep Python dependencies out of the root: the decks' `python-pptx` lives in `communication/Pipfile` (`cd communication && pipenv install`), the import scripts' in `utils/`.
 `bun.lockb` is stale against `package.json` (2026-10-25), so `bun install --frozen-lockfile` fails; `npm ci` installs from `package-lock.json` without touching tracked files.
 The dinner's deadline is in `src/_data/dinner2026.js`, the copy its comment lists, and PocketBase's create rule; change them together. A new rule needs a new migration (as `004_deadline_12_nov.js`), because the deployed server never reruns `001_sponsors.js`.
 

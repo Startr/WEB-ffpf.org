@@ -166,8 +166,8 @@
   - [x] [WE] npm (4): `npm audit fix` changed only `package-lock.json`; 0 vulnerabilities; built site identical, 0 of 945 files differ (2026-12-04)
   - [x] [WE] `Pipfile.lock` (43, `python-pptx` for decks) and `utils/Pipfile.lock` (51, import scripts) re-locked: Pillow 13.0.0, certifi 2026.11.20, urllib3 2.8.0, soupsieve 4.1.4; imports and `_unstylish.py` WebP conversion pass (2026-12-04)
   - [x] [WE] GitHub rescanned `develop`: 0 open alerts (2026-12-04)
-  - [ ] [WE] Release (`make patch_release`, `v1.0.2`) so `master`, which Netlify builds, gets the npm fix
-  - [ ] [MANUALLY] Decide whether the root `Pipfile` (only `python-pptx`) belongs in the repo: Netlify may install it on every build
+  - [x] [WE] The decks' `Pipfile` (only `python-pptx`) stays in the repo, moved from the root to `communication/` so Netlify's build stops installing it (Alexander, 2026-12-05)
+  - [ ] [WE] Release (`make patch_release`, `v1.0.2`) so `master`, which Netlify builds, gets the npm fix and the move
 
 - [ ] [MIXED] **Officer review** (Alexander, 2026-10-20): the review's fixes went live with `6ef10aa` (2026-10-21) without a PR, so Dr. D or Vinod confirm them after the fact; sign-off through DocuSeal (`seal.startr.cloud`), links in Alexander's own email
   - [x] [WE] Layout (Alexander signs off): phone nav, sideways scroll, header and footer contrast, contact map, skip link, keyboard submenus, gala popup without JavaScript; checked at 390px and 1280px on a local build (2026-10-20)
