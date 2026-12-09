@@ -213,6 +213,16 @@
 
 ## Medium Priority
 
+- [ ] [SITE] **Safety assessment on a new `/resources/` page** (Alexander, 2026-12-09): from the draft `WEB-FFPF/tmp/safe.html`; published unlisted for the board meeting, public after copy approval
+  - [x] [WE] Progress stays on the device: autosave every change and the place they were at, plus "Save to a file" and "Open a file" to move between devices; FFPF holds no personal data, no PocketBase or Gun (Alexander, 2026-12-09)
+  - [x] [WE] Built on `feature/safety-assessment`: `src/resources/index.njk`, `src/resources/safety-assessment/index.njk`, `src/assets/js/safety-assessment.js`; `theme: true`, `ui.js` props and the kit's `--good-bg`/`--warn-bg`/`--bad-bg`, no classes or hex; the draft's broken second `<script>` dropped
+  - [x] [WE] Unlisted: `noindex: true` front matter (new switch in `base/head.html`), `/resources/*` noindex in `src/_headers`, no menu link; marked "Draft for the board's review"
+  - [x] [WE] Checked 2026-12-09 in headless Chrome: 36 lines and 7 rooms render; answers survive a reload; "Go to where I left off" lands on the last item; report and "Clear everything" work; no page errors; 390px and 1280px look like `/sponsors/`
+  - [ ] [EXTERNAL] Copy approval before going public: Dr. D or Vinod with a second board member. The checklist is the HOMES Multi-disciplinary Hoarding Risk Assessment (Bratiotis et al.) and the anchors paraphrase the Clutter Image Rating (Frost, Steketee & Tolin): credit both, and check permission to publish
+  - [ ] [WE] On approval: drop the noindex (front matter and `src/_headers`), drop the draft banners, link `/resources/` from the menu
+  - [ ] [EXTERNAL] French version after a fluent reviewer reads it
+  - [ ] [WE] Site-wide, seen while checking: at 390px the header's menu row is wider than the screen in headless Chrome (also on `/sponsors/`); check on a real phone
+
 - [ ] [EXTERNAL] CanadaHelps Portal (Stakeholder: Dr. D)
   - [ ] Upload logo files (PNG, SVG, JPG formats)
   - [ ] Create donation designations: Greatest Needs, Surgery Camps 2026, Montreal Food Aid 2026

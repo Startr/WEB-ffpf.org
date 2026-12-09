@@ -1,0 +1,117 @@
+---
+layout: layouts/base.njk
+title: Safety assessment — not a clearance
+description: A home visit checklist that records the risk, what is working and what the person wants. Answers stay on your device.
+lang: en
+theme: true
+noindex: true
+---
+{#- The safety assessment, from Alexander's draft (WEB-FFPF/tmp/safe.html,
+    2026-12-09). Unlisted until the board approves the copy. Everything typed
+    stays in this browser: /assets/js/safety-assessment.js autosaves to
+    localStorage and moves drafts between devices only as a file the user saves. -#}
+{%- set label = "--d:block; --ff:var(--font-mono); --size:.7rem; --tt:uppercase; --ls:.1em; --c:var(--text-muted); --m:0 0 .3rem" -%}
+{%- set field = "--d:block; --w:100%; --m:0" -%}
+{%- set btn = "--p:.55rem 1.1rem; --radius:999px; --b:1px solid var(--sheet-edge); --bg:var(--background); --c:var(--text-main); --weight:600; --boxs:var(--paper); --boxs-hover:var(--paper-lift); --oe-focus:2px solid var(--primary); --oo:2px" -%}
+<div style="{{ ui.section }}; --pt:1.5rem">
+  <header style="{{ ui.pageHead }}">
+    <span style="{{ ui.tile }}" aria-hidden="true"><svg viewBox="0 0 24 24" width="60%" height="60%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M9.5 15l2 2 3.5-4"/></svg></span>
+    <div><p style="{{ ui.eyebrow }}"><a href="/resources/" style="--c:inherit">Resources</a> · Home visit checklist</p><h1 style="{{ ui.title }}">Safety assessment — not a clearance</h1></div>
+  </header>
+  <p style="{{ ui.lead }}; --mb:1.25rem">A clearance answers “may this person stay?” This page only answers “what is the risk, what is working, and what does the person want?” Those are different questions, asked by different people.</p>
+  <p style="{{ ui.entry }}; --m:0 0 1.5rem; --d-pt:none"><strong>Draft for the board's review.</strong> Not yet approved; please keep the link within FFPF.</p>
+
+  <section id="resume" hidden aria-live="polite" style="{{ ui.desk }}; --mb:1.5rem; --d-pt:none">
+    <p style="--m:0 0 .75rem"><strong>Welcome back.</strong> <span id="resume-text">Your answers are here, as you left them.</span></p>
+    <div style="--d:flex; --fw:wrap; --g:.5rem">
+      <button type="button" id="btn-resume" style="{{ ui.pill }}; --b:0">Go to where I left off</button>
+      <button type="button" id="btn-new" style="{{ btn }}">Start a new assessment</button>
+    </div>
+  </section>
+
+  <section style="{{ ui.desk }}; --mb:1.5rem">
+    <p style="--m:0"><strong>Three rules for this form.</strong> Record what you see, not what you conclude. “Not assessed” is a real and useful answer — an empty box is not a pass. And nothing here decides housing status; a high clutter rating alone is not an emergency, but a blocked exit is.</p>
+  </section>
+
+  <section aria-labelledby="h-baseline" data-pos="baseline" style="--mb:2rem">
+    <h2 id="h-baseline" style="{{ ui.rule }}">Baseline</h2>
+    <div style="{{ ui.sheet }}; --d:grid; --gtc:1fr; --gtc-md:1fr 1fr; --g:1rem; --boxs-pt:none; --b-pt:1px solid var(--sheet-edge)">
+      <div><label for="f-date" style="{{ label }}">Date</label><input id="f-date" type="date" data-f="date" style="{{ field }}"></div>
+      <div><label for="f-where" style="{{ label }}">Where</label><input id="f-where" type="text" placeholder="Unit or address" data-f="where" autocomplete="off" style="{{ field }}"></div>
+      <div><label for="f-who" style="{{ label }}">Assessor</label><input id="f-who" type="text" placeholder="Name and role" data-f="who" autocomplete="off" style="{{ field }}"></div>
+      <div><label for="f-present" style="{{ label }}">Present</label><input id="f-present" type="text" placeholder="Who was in the room" data-f="present" autocomplete="off" style="{{ field }}"></div>
+    </div>
+  </section>
+
+  <div id="homes"></div>
+
+  <section aria-labelledby="h-cir" data-pos="clutter" style="--mb:2rem">
+    <h2 id="h-cir" style="{{ ui.rule }}">Clutter, rated room by room</h2>
+    <div style="{{ ui.sheet }}; --boxs-pt:none; --b-pt:1px solid var(--sheet-edge)">
+      <p style="--m:0 0 1rem; --c:var(--text-bright)">The Clutter Image Rating is a nine-point <em>photographic</em> scale (Frost, Steketee &amp; Tolin). The photographs can't be reproduced here, so the descriptions below are verbal anchors — use them alongside the real card, not instead of it. Rate each room as it looks today, allowing for what was moved for this appointment.</p>
+      <div id="cir"></div>
+      <p id="cir-anchor" aria-live="polite" style="{{ ui.desk }}; --m:1rem 0 0; --d-pt:none">Tap a number to see what it means.</p>
+      <p style="--m:1rem 0 0; --size:.95rem"><strong>Reading the number.</strong> A rating of 4 or more in a room is the commonly used marker of clinically significant clutter. That is a clinical line, not a legal one — it points at where to start, not at what to do about housing. A rating of 7 or more in the room someone sleeps in is where escape routes and fire load usually need a separate, specific conversation.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-words" data-pos="words" style="--mb:2rem">
+    <h2 id="h-words" style="{{ ui.rule }}">In their own words</h2>
+    <div style="{{ ui.sheet }}; --d:grid; --g:1rem; --boxs-pt:none; --b-pt:1px solid var(--sheet-edge)">
+      <p style="--m:0; --c:var(--text-bright)">Write these nearly verbatim. Paraphrase loses the thing that matters.</p>
+      <div><label for="v-want" style="{{ label }}">What they say they want</label><textarea id="v-want" rows="3" placeholder="“I want to be able to use my kitchen again.”" data-f="want" style="{{ field }}"></textarea></div>
+      <div><label for="v-worry" style="{{ label }}">What worries them</label><textarea id="v-worry" rows="3" placeholder="“I'm scared someone will take the house.”" data-f="worry" style="{{ field }}"></textarea></div>
+      <div><label for="v-help" style="{{ label }}">What help they'd accept, and at what size</label><textarea id="v-help" rows="3" placeholder="“I'd let someone carry out the recycling on Tuesday.”" data-f="help" style="{{ field }}"></textarea></div>
+      <div><label for="v-agreed" style="{{ label }}">Anything agreed today, and who agreed it</label><textarea id="v-agreed" rows="3" placeholder="“Two smoke alarms, fitted Thursday, by the fire service.”" data-f="agreed" style="{{ field }}"></textarea></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-triage" data-pos="triage" style="--mb:2rem">
+    <h2 id="h-triage" style="{{ ui.rule }}">Triage</h2>
+    <div style="{{ ui.stack }}; --boxs-pt:none; --b-pt:1px solid var(--sheet-edge)">
+      <div id="actions" aria-live="polite"></div>
+      <h3 style="--size:1rem; --m:1.25rem 0 .4rem">Watch list</h3>
+      <ul id="watch-list" style="--m:0; --pl:1.2rem"></ul>
+      <h3 style="--size:1rem; --m:1.25rem 0 .4rem">What is working</h3>
+      <ul id="ok-list" style="--m:0; --pl:1.2rem"></ul>
+
+      <div style="--d:flex; --fw:wrap; --g:.5rem; --mt:1.5rem; --d-pt:none">
+        <button type="button" id="btn-copy" style="{{ ui.pill }}; --b:0">Copy as text</button>
+        <button type="button" id="btn-print" style="{{ btn }}">Print</button>
+        <button type="button" id="btn-export" style="{{ btn }}">Save to a file</button>
+        <button type="button" id="btn-import" style="{{ btn }}">Open a file</button>
+        <button type="button" id="btn-reset" style="{{ btn }}; --c:var(--primary-deep)">Clear everything</button>
+        <input type="file" id="file-import" accept="application/json,.json" hidden>
+      </div>
+      <p id="file-note" aria-live="polite" style="--m:.75rem 0 0; --size:.9rem; --c:var(--text-muted); --d-pt:none"></p>
+      <div style="--mt:1rem; --d-pt:none">
+        <label for="report" style="{{ label }}">Plain-text report</label>
+        <textarea id="report" readonly rows="8" placeholder="Press “Copy as text” to build the report here." style="{{ field }}; --ff:var(--font-mono); --size:.85rem"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-decide" style="{{ ui.desk }}; --mb:2rem; --d-pt:none">
+    <h2 id="h-decide" style="--size:1.1rem; --m:0 0 .5rem">What this assessment does not decide</h2>
+    <ul style="--m:0 0 .75rem; --pl:1.2rem">
+      <li>Whether someone keeps, loses, or regains housing.</li>
+      <li>Whether a case opens, transfers, or closes.</li>
+      <li>Whether a person is “capable” in general. Capacity is specific to one decision, on one day.</li>
+      <li>Whether the situation is hopeless. Disagreement is data, not failure.</li>
+    </ul>
+    <p style="--m:0">Escalate immediately, separately from this form, for fire, gas, structural collapse risk, an unresponsive or medically unstable person, or a person unable to leave the building unaided. Emergency services decide those, not this checklist.</p>
+  </section>
+
+  <p style="--m:0 0 2rem; --size:.9rem; --c:var(--text-muted); --d-pt:none">Your answers save as you go, in this browser on this device. Nothing you type is sent to FFPF or anyone else. To carry on from another device, use “Save to a file” and open that file there; it holds everything you typed, so keep it somewhere safe. On a shared computer, use “Clear everything” when you finish.</p>
+</div>
+
+<div id="bar" role="status" style="--pos:sticky; --bottom:0; --z:900; --bg:var(--background); --boxs:var(--paper-lift); --p:.6rem 1rem; --d:flex; --fw:wrap; --ai:center; --g:.5rem 1rem; --d-pt:none">
+  <div style="--fx:1 1 10rem; --h:.5rem; --radius:999px; --bg:var(--sheet-under); --b:1px solid var(--sheet-edge); --of:hidden" aria-hidden="true"><div id="fill" style="--h:100%; --w:0; --bg:var(--primary-deep); --tn:width var(--dur-1) var(--ease-out)"></div></div>
+  <span id="t-u" style="{{ ui.tag }}; --bg:var(--bad-bg)">0 urgent</span>
+  <span id="t-w" style="{{ ui.tag }}; --bg:var(--warn-bg)">0 watch</span>
+  <span id="t-o" style="{{ ui.tag }}; --bg:var(--good-bg)">0 ok</span>
+  <span id="t-n" style="{{ ui.tag }}">0 not assessed</span>
+  <span id="saved" style="--size:.8rem; --c:var(--text-muted)">Saves as you go, on this device</span>
+</div>
+<noscript><p style="{{ ui.entry }}">This checklist needs JavaScript.</p></noscript>
+<script src="/assets/js/safety-assessment.js" defer></script>

@@ -2,6 +2,11 @@
 /drafts/*
   X-Robots-Tag: noindex, nofollow
 
+# Resources are unlisted until the board approves their copy (TODO.md card
+# "Safety assessment on a new /resources/ page"). Drop this rule then.
+/resources/*
+  X-Robots-Tag: noindex, nofollow
+
 # The pay pages are a step after sign-up, not pages to find in search.
 /sponsors/pay/*
   X-Robots-Tag: noindex, nofollow

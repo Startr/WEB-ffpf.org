@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Resources
+description: Tools and guides from the Freedom From Poverty Foundation.
+lang: en
+theme: true
+noindex: true
+---
+{#- Unlisted until the board approves the copy: noindex here and in
+    src/_headers, and no link from the menu (TODO.md card "Safety assessment
+    on a new /resources/ page"). -#}
+<div style="{{ ui.section }}; --pt:1.5rem">
+  <header style="{{ ui.pageHead }}">
+    <span style="{{ ui.tile }}" aria-hidden="true"><svg viewBox="0 0 24 24" width="60%" height="60%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2.5z"/><path d="M8 7h6M8 11h6"/></svg></span>
+    <div><p style="{{ ui.eyebrow }}">Freedom From Poverty Foundation</p><h1 style="{{ ui.title }}">Resources</h1></div>
+  </header>
+  <p style="{{ ui.lead }}; --mb:1.25rem">Tools and guides for the people FFPF works with, and for the volunteers and caseworkers who support them.</p>
+  <p style="{{ ui.entry }}; --m:0 0 2rem"><strong>Draft for the board's review.</strong> This page is not yet approved; please keep the link within FFPF.</p>
+
+  <ul style="--d:grid; --gtc:repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); --g:1rem; --p:0; --m:0 0 2.5rem; list-style:none">
+    <li>
+      <a href="/resources/safety-assessment/" style="{{ ui.card }}">
+        <p style="{{ ui.eyebrow }}">Checklist · works offline</p>
+        <h2 style="--m:0 0 .5rem; --size:1.25rem; --weight:800">Safety assessment</h2>
+        <p style="--m:0; --c:var(--text-bright)">A home visit checklist that answers "what is the risk, what is working, and what does the person want?", with a plain-text report. Answers save as you go, on your device only.</p>
+      </a>
+    </li>
+  </ul>
+</div>
