@@ -218,6 +218,7 @@
   - [x] [WE] Built on `feature/safety-assessment`: `src/resources/index.njk`, `src/resources/safety-assessment/index.njk`, `src/assets/js/safety-assessment.js`; `theme: true`, `ui.js` props and the kit's `--good-bg`/`--warn-bg`/`--bad-bg`, no classes or hex; the draft's broken second `<script>` dropped
   - [x] [WE] Unlisted: `noindex: true` front matter (new switch in `base/head.html`), `/resources/*` noindex in `src/_headers`, no menu link; marked "Draft for the board's review"
   - [x] [WE] Checked 2026-12-09 in headless Chrome: 36 lines and 7 rooms render; answers survive a reload; "Go to where I left off" lands on the last item; report and "Clear everything" work; no page errors; 390px and 1280px look like `/sponsors/`
+  - [x] [WE] Released `v1.1.0` (`5ea4911`), live and unlisted 2026-12-09: both pages 200 with `X-Robots-Tag: noindex, nofollow` and the noindex meta; the rest of the site unchanged (948 files)
   - [ ] [EXTERNAL] Copy approval before going public: Dr. D or Vinod with a second board member. The checklist is the HOMES Multi-disciplinary Hoarding Risk Assessment (Bratiotis et al.) and the anchors paraphrase the Clutter Image Rating (Frost, Steketee & Tolin): credit both, and check permission to publish
   - [ ] [WE] On approval: drop the noindex (front matter and `src/_headers`), drop the draft banners, link `/resources/` from the menu
   - [ ] [EXTERNAL] French version after a fluent reviewer reads it
